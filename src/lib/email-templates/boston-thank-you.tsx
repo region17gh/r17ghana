@@ -1,4 +1,4 @@
-import { Body, Button, Container, Head, Heading, Html, Link, Preview, Text } from "@react-email/components";
+import { Body, Button, Container, Head, Heading, Html, Img, Link, Preview, Text } from "@react-email/components";
 import type { TemplateEntry } from "./registry";
 import { emailTheme as s } from "./theme";
 
@@ -16,13 +16,14 @@ const LINKS = [
   ["Press: coverage of our roundtables", "https://r17gh.com/press"],
 ] as const;
 
-function BostonThankYou({ test }: { test?: boolean }) {
+function BostonThankYou() {
   return <Html lang="en"><Head /><Preview>Highlights from the roundtable and how to stay involved.</Preview>
     <Body style={s.body}><Container style={s.container}>
       <Heading>Region 17 Ghana</Heading>
-      {test && <Text>TEST PREVIEW. Not yet sent to attendees.</Text>}
+      <Img src="https://r17gh.com/__l5e/assets-v1/b5cd2107-696a-4759-82a1-2fca04cd4c02/boston-18-640.jpg" width="552" height="414" alt="Guests listening during the Boston-Ghana Investment Roundtable" style={{ width: "100%", height: "auto" }} />
       <Text>Thank you for joining the Boston-Ghana Investment Roundtable on 3 December, whether you were in the room or watching online.</Text>
       <Text>We were honoured to host the morning with the Embassy of Ghana in the U.S., the Greater Boston Chamber of Commerce, MBR, the Massachusetts Office of International Trade and Investment, and the Ghana Association of Greater Boston. Thank you also to H.E. Ambassador Victor Emmanuel Smith and the Ghana Investment Promotion Authority (GIPA) for sharing their time and insight.</Text>
+      <Text>Ready to take the next step? Visit r17gh.com/invest to register your interest in investing in Ghana and send your questions to the relevant Ghanaian departments. We will route each one to the right team.</Text>
       <Button href="https://r17gh.com/invest" style={s.button}>Register your interest to invest in Ghana</Button>
       <Heading as="h2">What we heard</Heading>
       {HEARD.map((h) => <Text key={h}>{h}</Text>)}
@@ -36,7 +37,7 @@ function BostonThankYou({ test }: { test?: boolean }) {
 }
 export const template = {
   component: BostonThankYou,
-  subject: (data: Record<string, unknown>) => data["test"] ? "TEST: Thank you for joining us in Boston" : "Thank you for joining us in Boston",
+  subject: "Thank you for joining us in Boston",
   displayName: "Boston roundtable thank you",
-  previewData: { test: true },
+  previewData: {},
 } satisfies TemplateEntry;
