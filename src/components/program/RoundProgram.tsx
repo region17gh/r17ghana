@@ -14,6 +14,8 @@ import { SummitCoverage } from "@/components/events/SummitCoverage";
 import { PhotoGallery } from "@/components/events/PhotoGallery";
 import { MoreVideos } from "@/components/program/Videos";
 import { BOSTON_CLIPS, BOSTON_FEATURED, BOSTON_PHOTOS } from "@/lib/boston-recap";
+import { RunOfShow } from "@/components/program/RunOfShow";
+import { BOSTON_RUN_OF_SHOW, BOSTON_PROGRAM_DOWNLOADS, BOSTON_PROGRAM_ZONES } from "@/lib/boston-program";
 
 export function RoundProgram({ round, past }: { round: Round; past: boolean }) {
   const { locale, t } = useI18n();
@@ -50,10 +52,10 @@ export function RoundProgram({ round, past }: { round: Round; past: boolean }) {
 
         {speakers.length > 0 && <Speakers list={speakers} />}
 
-        <section className="program-section" aria-labelledby="ros-h">
+        {round.slug === "boston-2026" ? <RunOfShow list={BOSTON_RUN_OF_SHOW} zones={BOSTON_PROGRAM_ZONES} pdfUrl={BOSTON_PROGRAM_DOWNLOADS.pdf} wordUrl={BOSTON_PROGRAM_DOWNLOADS.word} /> : <section className="program-section" aria-labelledby="ros-h">
           <h2 id="ros-h" className="program-h2">Run of show</h2>
           <p className="program-note">{past ? "The final run of show has not been published in this archive." : "The full run of show and speaker list will be posted here before the event."}</p>
-        </section>
+        </section>}
 
         {round.slug === "boston-2026" && <BostonQuestions />}
         {round.slug === "boston-2026" && <SummitCoverage />}

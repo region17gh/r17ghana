@@ -58,3 +58,4 @@
 - [ ] Deploy changes: fresh scan flags five existing high-severity lookup/reserved-name access rules; awaiting owner choice to review first or proceed
 - [x] Boston photos (18) and welcome clip on Boston page; event card switches from flyer to photo after the event
 - [ ] Boston press archive entry: waiting on a news link or story
+- [x] Boston updated run of show: all 11 supplied segments, Eastern/Pacific/GMT clocks, collapsed schedule and PDF/Word downloads on current and archive pages.

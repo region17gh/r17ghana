@@ -15,10 +15,11 @@ function useClock() {
   return now;
 }
 
-export function RunOfShow({ list }: { list: Segment[] }) {
+export function RunOfShow({ list, zones = TIME_ZONES, pdfUrl = "/downloads/run-of-show.pdf", wordUrl }: { list: Segment[]; zones?: { zone: string; label: string }[]; pdfUrl?: string; wordUrl?: string }) {
   const now = useClock();
   const live = now !== null ? currentSegment(now, list) : -1;
-  const [central, ...rest] = TIME_ZONES;
+  const [central, ...rest] = zones;
+  if (!central) return null;
 
   return (
     <section aria-labelledby="ros-h" className="program-section">
@@ -28,12 +29,13 @@ export function RunOfShow({ list }: { list: Segment[] }) {
           <span className="program-fold-count">{list.length} items</span>
         </summary>
       <div className="program-actions">
-        <a className="virtual-band-link" href="/downloads/run-of-show.pdf" download="Run-of-show.pdf" onClick={() => window.__lovableEvents?.track?.("project.run_of_show_pdf_downloaded", {})}>
+        <a className="virtual-band-link" href={pdfUrl} download="Run-of-show.pdf" onClick={() => window.__lovableEvents?.track?.("project.run_of_show_pdf_downloaded", {})}>
           <Button variant="primary" size="lg" tabIndex={-1}>Download run of show (PDF)</Button>
         </a>
+        {wordUrl && <a className="virtual-band-link" href={wordUrl} download="Run-of-show.docx"><Button variant="secondary" size="lg" tabIndex={-1}>Download Word document</Button></a>}
         <Button variant="secondary" size="lg" onClick={() => { downloadIcs(list, "Region17-program.ics"); window.__lovableEvents?.track?.("project.program_calendar_added", { scope: "all" }); }}>Add whole program to calendar</Button>
       </div>
-      <p className="program-note">Every item shows Central (Chicago), West Coast and GMT.</p>
+      <p className="program-note">Times: {zones.map((zone) => zone.label).join(", ")}.</p>
       <ol className="program-ros">
         {list.map((s, i) => (
           <li key={s.start} className="program-row" aria-current={i === live ? "step" : undefined}>

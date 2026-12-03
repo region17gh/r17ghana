@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Boston's current and archived schedules share the owner-supplied `boston-program` catalog and `RunOfShow` renderer with event-specific time zones and downloads, so Chicago's schedule remains unchanged.
+
 - `/admin` keeps signed-in operator review and staged public-page previews together; previewing never mutates publication state, and the event question preview reuses the public question renderer.
 
 - The event calendar derives upcoming entries from `ROUNDS`, using each event's IANA time zone and end time, so dates stay consistent and finished events leave the agenda automatically.
