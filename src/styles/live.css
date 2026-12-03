@@ -1,0 +1,5 @@
+.live-session { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-8); }
+.live-stream { flex-grow: 2; flex-shrink: 1; flex-basis: var(--measure-narrow); min-width: 0; display: flex; flex-direction: column; gap: var(--space-5); }
+.live-questions { flex-grow: 1; flex-shrink: 1; flex-basis: var(--measure-narrow); min-width: 0; }
+.live-questions > .program-section { padding-block-start: 0; }
+.live-questions li { overflow-wrap: anywhere; }

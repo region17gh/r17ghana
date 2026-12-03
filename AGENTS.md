@@ -9,6 +9,7 @@
 - Press video embeds load only after an explicit play action using YouTube's privacy-enhanced host, to keep the archive light before playback.
 - Admin access reuses existing member authentication through /admin magic links; one root auth subscriber refreshes identity-dependent queries, and operator permission remains server-checked so signing in never grants publishing access.
 - Boston guest submissions use server-validated capture with separate append-only publication consents; only existing platform operators moderate, and realtime subscribes only to the trigger-maintained approved-and-consented public projection, never private questions.
+- The watch page composes the same BostonQuestions form and live public feed as the event page when the viewing room is available, so submissions and moderation stay consistent across both surfaces.
 - Press publication state gates the archive, detail routes and related links through a public server read; operator selection publishes questions and coverage in one transaction while new publication records default to draft.
 
 - The join story uses an opaque fixed masthead and one inverse logo, so scrolling content cannot undermine header readability.

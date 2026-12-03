@@ -1,3 +1,4 @@
+- [x] Watch page: existing Boston question form and approved live feed beside the stream on desktop and below it on phones; form controls, empty public feed, narrow layouts and 232 tests checked.
 - [x] Summit: published-only player added to Boston page; existing live coverage plays (duration 2h46m35s, advancing without errors). Continuous full-length viewing unverified; local preview crashed during new event-page checks.
 - [x] Admin: inline signed-in panel and staged live-page previews using shared public renderers; 232 tests pass. Signed-in verification blocked by unavailable external account sessions.
 - [x] Event calendar: upcoming dates, host/GMT times, venues and RSVP links; Events/footer access, date tests and desktop/phone RSVP navigation checked. Existing hosted assets unavailable in local browser.
