@@ -24,6 +24,9 @@ export interface SendTemplateEmailOptions {
   /** Dedupes retries of the same logical send; defaults to a random UUID (no dedupe). */
   idempotencyKey?: string
   replyTo?: string
+  /** Visible copies; max 5 recipients per send across to, cc and bcc. */
+  cc?: string[]
+  bcc?: string[]
 }
 
 /**
@@ -79,6 +82,8 @@ export async function sendTemplateEmail(
         label: templateName,
         idempotency_key: options.idempotencyKey || crypto.randomUUID(),
         ...(options.replyTo ? { reply_to: options.replyTo } : {}),
+        ...(options.cc?.length ? { cc: options.cc } : {}),
+        ...(options.bcc?.length ? { bcc: options.bcc } : {}),
       },
       { apiKey, sendUrl: process.env['LOVABLE_SEND_URL'] }
     )
