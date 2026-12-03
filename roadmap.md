@@ -61,3 +61,4 @@
 - [x] Boston updated run of show: all 11 supplied segments, Eastern/Pacific/GMT clocks, collapsed schedule and PDF/Word downloads on current and archive pages.
 - [x] Spotlight the 3 uploaded Ambassador videos above Boston's photo gallery; all 3 play on desktop/phone and both Boston pages, draft English captions load, narrow layouts and tests pass.
 - [ ] Ambassador caption wording and synchronization: awaiting human review of computer transcripts and estimated timings; unclear words marked rather than guessed.
+- [x] Boston thank-you email: room photo, /invest mention, Ambassador video link, real wording

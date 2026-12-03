@@ -27,6 +27,9 @@ function BostonThankYou() {
       <Button href="https://r17gh.com/invest" style={s.button}>Register your interest to invest in Ghana</Button>
       <Heading as="h2">What we heard</Heading>
       {HEARD.map((h) => <Text key={h}>{h}</Text>)}
+      <Heading as="h2">Hear from the Ambassador</Heading>
+      <Link href="https://r17gh.com/events/roundtables/boston"><Img src="https://r17gh.com/__l5e/assets-v1/452bf374-643a-41d1-a0ad-dab4e6387d62/boston-ambassador-1.jpg" width="240" height="430" alt="H.E. Ambassador Victor Emmanuel Smith speaking in Boston. Watch the video." /></Link>
+      <Text><Link href="https://r17gh.com/events/roundtables/boston">Watch H.E. Ambassador Victor Emmanuel Smith on Region 17 and Ghana's economic transformation</Link></Text>
       <Heading as="h2">Stay engaged with us</Heading>
       {LINKS.map(([label, href]) => <Text key={href}>{label}<br /><Link href={href}>{href}</Link></Text>)}
       <Text>To connect with the Embassy about next steps, reach out to Rosca or the Ghana Association of Greater Boston.</Text>
