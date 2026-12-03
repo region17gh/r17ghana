@@ -8,7 +8,7 @@ const small = import.meta.glob<Pointer>("@/assets/events/boston-photos/*-640.jpg
 const large = import.meta.glob<Pointer>("@/assets/events/boston-photos/*-1600.jpg.asset.json", { eager: true });
 
 /** Photos shown before "Show all photos" (organiser cleared every photo for public use). */
-export const BOSTON_FEATURED = ["boston-05", "boston-15", "boston-03", "boston-12", "boston-18", "boston-10", "boston-09", "boston-06", "boston-16", "boston-11", "boston-07", "boston-04"];
+export const BOSTON_FEATURED = ["boston-05", "boston-15", "boston-03", "boston-12", "boston-18", "boston-10"];
 
 const ALT = "Guests at the Boston-Ghana Investment Roundtable, 3 December 2026";
 
