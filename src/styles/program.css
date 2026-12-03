@@ -82,3 +82,9 @@
 .recap-controls .program-meta { color: var(--text-on-inverse); }
 .recap-press { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
 .recap-press a { font-family: var(--font-display); font-size: var(--text-title-3); line-height: var(--lh-title); color: var(--navy-700); }
+
+/* Portrait recordings keep their native framing, without cropping the speaker. */
+.ambassador-videos { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-32) * 2)), 1fr)); }
+.ambassador-videos .program-video { aspect-ratio: auto; }
+.ambassador-videos .program-h2 { font: var(--type-body); font-weight: var(--weight-semibold); }
+.ambassador-spotlight > .program-meta { margin-block-end: var(--space-3); }

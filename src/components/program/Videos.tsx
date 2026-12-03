@@ -1,6 +1,6 @@
 import { SHOWN_BY_DEFAULT, type ProgramVideo } from "@/lib/program-videos";
 
-function Player({ v }: { v: ProgramVideo }) {
+export function Player({ v }: { v: ProgramVideo }) {
   return (
     <video
       className="program-video"

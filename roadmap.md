@@ -59,3 +59,5 @@
 - [x] Boston photos (18) and welcome clip on Boston page; event card switches from flyer to photo after the event
 - [ ] Boston press archive entry: waiting on a news link or story
 - [x] Boston updated run of show: all 11 supplied segments, Eastern/Pacific/GMT clocks, collapsed schedule and PDF/Word downloads on current and archive pages.
+- [x] Spotlight the 3 uploaded Ambassador videos above Boston's photo gallery; all 3 play on desktop/phone and both Boston pages, draft English captions load, narrow layouts and tests pass.
+- [ ] Ambassador caption wording and synchronization: awaiting human review of computer transcripts and estimated timings; unclear words marked rather than guessed.
