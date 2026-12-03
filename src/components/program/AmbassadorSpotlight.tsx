@@ -11,10 +11,10 @@ export function AmbassadorSpotlight() {
         <Player v={BOSTON_AMBASSADOR_SPEECH} />
         <figcaption>
           <h3 className="program-h2">{BOSTON_AMBASSADOR_SPEECH.title}</h3>
-          <p className="program-meta">{BOSTON_AMBASSADOR_SPEECH.length}. English captions on. Tap play to load.</p>
+          <p className="program-meta">{BOSTON_AMBASSADOR_SPEECH.length}</p>
         </figcaption>
       </figure>
-      <h3 className="r17-eyebrow program-eyebrow ambassador-highlights-h">Highlights</h3>
+      <h3 className="r17-eyebrow program-eyebrow ambassador-highlights-h">Selected remarks</h3>
       <ul className="program-videos ambassador-videos">
         {BOSTON_AMBASSADOR_VIDEOS.map((video) => (
           <li key={video.id} className="program-video-item">

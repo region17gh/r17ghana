@@ -12,8 +12,8 @@ import { EventsInvitation } from "@/components/events/EventsInvitation";
 import { FEATURED_EVENT } from "@/lib/event";
 import { SummitCoverage } from "@/components/events/SummitCoverage";
 import { PhotoGallery } from "@/components/events/PhotoGallery";
-import { MoreVideos } from "@/components/program/Videos";
-import { BOSTON_CLIPS, BOSTON_FEATURED, BOSTON_PHOTOS } from "@/lib/boston-recap";
+import { GipaPresentation } from "@/components/program/GipaPresentation";
+import { BOSTON_FEATURED, BOSTON_PHOTOS } from "@/lib/boston-recap";
 import { RunOfShow } from "@/components/program/RunOfShow";
 import { BOSTON_RUN_OF_SHOW, BOSTON_PROGRAM_DOWNLOADS, BOSTON_PROGRAM_ZONES } from "@/lib/boston-program";
 import { AmbassadorSpotlight } from "@/components/program/AmbassadorSpotlight";
@@ -39,7 +39,7 @@ export function RoundProgram({ round, past }: { round: Round; past: boolean }) {
         </div>
         <p className="program-note">RSVP only. Seats are confirmed through the registration page.</p></>}
 
-        {round.slug === "boston-2026" && <><AmbassadorSpotlight /><PhotoGallery list={BOSTON_PHOTOS} featuredIds={BOSTON_FEATURED} /><MoreVideos list={BOSTON_CLIPS} heading="From the room" id="boston-clips" /></>}
+        {round.slug === "boston-2026" && <><AmbassadorSpotlight /><GipaPresentation /><PhotoGallery list={BOSTON_PHOTOS} featuredIds={BOSTON_FEATURED} /></>}
 
         <section className="program-section" aria-labelledby="about-h">
           <h2 id="about-h" className="program-h2">About the roundtable</h2>

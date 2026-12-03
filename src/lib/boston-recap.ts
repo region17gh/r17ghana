@@ -1,5 +1,5 @@
-import clip from "@/assets/events/boston-videos/boston-welcome.mp4.asset.json";
-import clipPoster from "@/assets/events/boston-videos/boston-welcome.jpg.asset.json";
+import clip from "@/assets/events/boston-videos/boston-gipa-presentation.mp4.asset.json";
+import clipPoster from "@/assets/events/boston-videos/boston-gipa-presentation.jpg.asset.json";
 import type { ProgramVideo } from "@/lib/program-videos";
 import type { RecapPhoto } from "@/lib/chicago-recap";
 
@@ -21,6 +21,6 @@ export const BOSTON_PHOTOS: RecapPhoto[] = Object.keys(small).sort().map((k) => 
 /** Cover photo for the Boston event card once the event has ended. */
 export const BOSTON_COVER = BOSTON_PHOTOS.find((p) => p.id === "boston-18")!.full;
 
-export const BOSTON_CLIPS: ProgramVideo[] = [
-  { id: "boston-welcome", title: "Opening welcome: Massachusetts and Ghana", length: "0:19", src: clip.url, poster: clipPoster.url },
-];
+export const BOSTON_GIPA_PRESENTATION: ProgramVideo = {
+  id: "boston-gipa-presentation", title: "Investing in Ghana: the GIPA presentation", length: "14:11", src: clip.url, poster: clipPoster.url,
+};

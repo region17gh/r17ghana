@@ -62,3 +62,5 @@
 - [x] Spotlight the 3 uploaded Ambassador videos above Boston's photo gallery; all 3 play on desktop/phone and both Boston pages, draft English captions load, narrow layouts and tests pass.
 - [ ] Ambassador caption wording and synchronization: awaiting human review of computer transcripts and estimated timings; unclear words marked rather than guessed.
 - [x] Boston thank-you email: room photo, /invest mention, Ambassador video link, real wording
+- [x] Replaced the 3 Ambassador highlights with titled excerpts from the full recording (0:23, 1:28, 0:46) and the welcome clip with the GIPA presentation (14:11); both Boston pages, playback and English tracks checked, narrow screens clear, 248 tests pass.
+- [ ] GIPA caption wording and exact within-cue synchronization: final human review needed; unclear transcript words marked.

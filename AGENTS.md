@@ -1,6 +1,6 @@
 # Architecture rules
 
-- Boston's Ambassador spotlight reuses the program video player and a separate recording catalog on current and archive pages, so portrait framing and watch-only playback stay consistent without changing Chicago.
+- Boston's Ambassador spotlight and GIPA presentation reuse the program video player and shared recording catalogs on current and archive pages; each excerpt has its own time-offset English caption track, so edits remain consistent without changing Chicago.
 
 - Boston's current and archived schedules share the owner-supplied `boston-program` catalog and `RunOfShow` renderer with event-specific time zones and downloads, so Chicago's schedule remains unchanged.
 
