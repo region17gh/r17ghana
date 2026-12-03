@@ -1,0 +1,42 @@
+import { Body, Button, Container, Head, Heading, Html, Link, Preview, Text } from "@react-email/components";
+import type { TemplateEntry } from "./registry";
+import { emailTheme as s } from "./theme";
+
+const HEARD = [
+  "The call to act: move from conversation to concrete investment in Ghana's economic transformation.",
+  "Ghana's position: an entry point to the African Continental Free Trade Area, focused on value-added manufacturing.",
+  "Priority sectors: agro-processing, healthcare and pharmaceuticals, mining and energy, fintech and AI.",
+  "A simpler investment law: Ghana's new investment law removes minimum capital requirements for most foreign investors.",
+  "The diaspora's role: the diaspora is Ghana's 17th region, with a role that goes well beyond remittances.",
+];
+const LINKS = [
+  ["Watch the recap: the Ambassador's remarks, photos and the full run of show", "https://r17gh.com/events/roundtables/boston"],
+  ["Join Region 17: membership is free", "https://r17gh.com"],
+  ["Upcoming events: see what's next and RSVP", "https://r17gh.com/calendar"],
+  ["Press: coverage of our roundtables", "https://r17gh.com/press"],
+] as const;
+
+function BostonThankYou({ test }: { test?: boolean }) {
+  return <Html lang="en"><Head /><Preview>Highlights from the roundtable and how to stay involved.</Preview>
+    <Body style={s.body}><Container style={s.container}>
+      <Heading>Region 17 Ghana</Heading>
+      {test && <Text>TEST PREVIEW. Not yet sent to attendees.</Text>}
+      <Text>Thank you for joining the Boston-Ghana Investment Roundtable on 3 December, whether you were in the room or watching online.</Text>
+      <Text>We were honoured to host the morning with the Embassy of Ghana in the U.S., the Greater Boston Chamber of Commerce, MBR, the Massachusetts Office of International Trade and Investment, and the Ghana Association of Greater Boston. Thank you also to H.E. Ambassador Victor Emmanuel Smith and the Ghana Investment Promotion Authority (GIPA) for sharing their time and insight.</Text>
+      <Button href="https://r17gh.com/invest" style={s.button}>Register your interest to invest in Ghana</Button>
+      <Heading as="h2">What we heard</Heading>
+      {HEARD.map((h) => <Text key={h}>{h}</Text>)}
+      <Heading as="h2">Stay engaged with us</Heading>
+      {LINKS.map(([label, href]) => <Text key={href}>{label}<br /><Link href={href}>{href}</Link></Text>)}
+      <Text>To connect with the Embassy about next steps, reach out to Rosca or the Ghana Association of Greater Boston.</Text>
+      <Text>Thank you again for being part of this.</Text>
+      <Text>With thanks,<br />The Region 17 Ghana team</Text>
+      <Text>Region 17 Ghana is a US 501(c)(3) nonprofit and an initiative of the Embassy of Ghana to the United States.</Text>
+    </Container></Body></Html>;
+}
+export const template = {
+  component: BostonThankYou,
+  subject: (data: Record<string, unknown>) => data["test"] ? "TEST: Thank you for joining us in Boston" : "Thank you for joining us in Boston",
+  displayName: "Boston roundtable thank you",
+  previewData: { test: true },
+} satisfies TemplateEntry;

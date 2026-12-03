@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { template as welcome } from './member-welcome'
 import { template as rsvp } from './event-rsvp'
 import { template as reply } from './investor-reply'
+import { template as bostonThanks } from './boston-thank-you'
 
 export interface TemplateEntry {
   component: ComponentType<Record<string, unknown>>
@@ -24,4 +25,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'member-welcome': welcome,
   'event-rsvp': rsvp,
   'investor-reply': reply,
+  'boston-thank-you': bostonThanks,
 }
