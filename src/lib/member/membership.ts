@@ -50,7 +50,22 @@ export async function commitVerification(handle: string): Promise<VerificationOu
 
   if (error) return classifyActivationError(error.code, error.message);
   if (!data) return { status: "no_member" };
-  return { status: "verified", member: data };
+
+  // The RPC hands back the row it wrote, but a composite `public.members`
+  // return carries stored columns only, so the computed `is_founding_member`
+  // is not in it and the value is not the shape every other screen reads.
+  // Reading the member's own record back returns that shape, and it is the
+  // record the member sees anywhere else. Activation is already committed
+  // here, so a failed read is reported rather than undone: re-running is
+  // safe, because `activate_membership()` is a no-op on an active record.
+  const member = await fetchCurrentMember().catch(() => null);
+  if (!member) {
+    return {
+      status: "failed",
+      message: "Your membership is active, but your details could not be loaded. Reload this page.",
+    };
+  }
+  return { status: "verified", member };
 }
 
 /** The database's refusals, in the words this screen answers them with. */
