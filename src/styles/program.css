@@ -88,3 +88,7 @@
 .ambassador-videos .program-video { aspect-ratio: auto; }
 .ambassador-videos .program-h2 { font: var(--type-body); font-weight: var(--weight-semibold); }
 .ambassador-spotlight > .program-meta { margin-block-end: var(--space-3); }
+.ambassador-feature { margin: 0; margin-block-end: var(--space-8); display: grid; gap: var(--space-3); }
+.ambassador-feature .program-video { aspect-ratio: 16 / 9; }
+.ambassador-highlights-h { margin-block-end: var(--space-3); }
+.ambassador-videos h4.program-h2 { font: var(--type-body); font-weight: var(--weight-semibold); }
