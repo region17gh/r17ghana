@@ -56,4 +56,5 @@
 - [x] Publishing: draft article and selected-question previews, live public question preview and refresh after approval
 - [ ] Admin email delivery, callback and signed-in approval verification: external Supabase session unavailable; owners must test /admin and allow exact /admin callback URLs in Supabase
 - [ ] Deploy changes: fresh scan flags five existing high-severity lookup/reserved-name access rules; awaiting owner choice to review first or proceed
-- [ ] Boston photos and videos on the Boston event page, Events hub/calendar cards and press archive (all cleared for public use); waiting on uploads
+- [x] Boston photos (18) and welcome clip on Boston page; event card switches from flyer to photo after the event
+- [ ] Boston press archive entry: waiting on a news link or story

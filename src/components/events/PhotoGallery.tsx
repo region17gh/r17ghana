@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import { FEATURED_PHOTOS, type RecapPhoto } from "@/lib/chicago-recap";
 
-export function PhotoGallery({ list }: { list: RecapPhoto[] }) {
+export function PhotoGallery({ list, featuredIds = FEATURED_PHOTOS }: { list: RecapPhoto[]; featuredIds?: string[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [i, setI] = useState(0);
-  const featured = list.filter((p) => FEATURED_PHOTOS.includes(p.id));
-  const rest = list.filter((p) => !FEATURED_PHOTOS.includes(p.id));
+  const featured = list.filter((p) => featuredIds.includes(p.id));
+  const rest = list.filter((p) => !featuredIds.includes(p.id));
   const order = [...featured, ...rest];
   const open = (p: RecapPhoto) => { setI(order.indexOf(p)); dialog.current?.showModal(); };
   const step = (d: number) => setI((n) => (n + d + order.length) % order.length);
