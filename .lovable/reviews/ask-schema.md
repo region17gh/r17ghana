@@ -63,4 +63,14 @@ These are guest enquiries, not membership registrations. No changes to member ta
 5. Test required fields, private defaults, permission withdrawal, approval gating, support deduplication, event isolation and safe retry behaviour. Verify a real submission, operator approval, live board update and permissioned reply end to end.
 6. Check phone and desktop layouts. Publishing is separate and requires your instruction.
 
-**Nothing new has been added to the database or published yet.**
+**Approved December 4, 2026. Storage created and verified; no dependent pages built or site published in the schema turn.**
+
+## Storage verification
+
+- All six tables are created with RLS and explicit least-privilege grants. Inherited broad grants were removed before restoring the approved access.
+- The 29-check rollback-only audit in `supabase/tests/event_question_invariants.sql` passed, including real database-role checks for an existing operator, a non-operator and anonymous access. All synthetic records were rolled back; no emails were sent.
+- Anonymous HTTP requests to all five private tables return permission errors and no records. The public board returns an empty list.
+- No new linter warnings remain. The 93 pre-existing findings are unchanged and outside this request.
+- Submission event-catalog validation and request-level abuse checks belong in the next turn's server actions; the database rejects malformed event identifiers and limits submissions per private receipt.
+- Operator review and reply procedures use the caller's RLS-scoped permissions. Only the trusted server can submit, support and withdraw; email delivery must recheck active reply consent immediately before sending.
+- `/ask`, its live board and `/admin` follow-up controls are next. Browser submission, approval and email delivery are not yet implemented or verified.
