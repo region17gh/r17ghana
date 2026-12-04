@@ -3,9 +3,8 @@ import { useEffect, useState } from "react";
 
 import { LinkRecovery } from "@/components/auth/LinkRecovery";
 import { Reveal } from "@/components/charter/Reveal";
-import { EventBanner } from "@/components/landing/EventBanner";
+import { TownhallInvitation } from "@/components/landing/TownhallInvitation";
 import { InvestInvite } from "@/components/landing/InvestInvite";
-import { VirtualBand } from "@/components/landing/VirtualBand";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { PanBand } from "@/design-system/region-17-ghana-design-system-e3e62f";
 import { Button } from "@/components/ui/Button";
@@ -15,7 +14,7 @@ import { clearLinkError, currentLinkError, type LinkProblem } from "@/lib/auth/l
 export const Route = createFileRoute("/{-$locale}/")({
   head: () => ({
     meta: [
-      { title: "Region 17 Ghana | Boston-Ghana Investment Roundtable, 3 Dec" },
+      { title: "Region 17 Ghana | Ghana Diaspora Community Town Hall, 4 Dec" },
       {
         name: "description",
         content:
@@ -66,8 +65,7 @@ function LocaleHome() {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <PanBand />
-      {linkProblem ? null : <VirtualBand />}
-      {linkProblem ? null : <EventBanner />}
+      {linkProblem ? null : <TownhallInvitation />}
       <main
         style={{
           flexGrow: 1,

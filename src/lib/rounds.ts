@@ -1,4 +1,5 @@
 import { BOSTON } from "@/lib/boston";
+import { TOWNHALL } from "@/lib/townhall";
 
 /** One roundtable in the series. /program always shows the current round, so a
  *  future round goes live by adding an entry here, nothing else. */
@@ -21,6 +22,7 @@ export type Round = {
 
 export const ROUNDS: Round[] = [
   { slug: "boston-2026", ...BOSTON, speakerIds: ["victor-smith"] },
+  TOWNHALL,
   // Next round: add it here with its own slug, dates and details.
 ];
 

@@ -1,3 +1,5 @@
+import { TOWNHALL } from "@/lib/townhall";
+
 /** Boston-Ghana Investment Roundtable, as published on the event flyer and Luma page. */
 export const BOSTON = {
   title: "Boston-Ghana Investment Roundtable",
@@ -28,6 +30,7 @@ export type EventEntry = { slug: string; title: string; when: string; where: str
 export function eventEntries(now: number): EventEntry[] {
   const upcoming = now < BOSTON.end;
   return [
+    { slug: TOWNHALL.slug, title: TOWNHALL.title, when: "December 4, 2026", where: "Harvard Business School, Boston, Massachusetts", href: TOWNHALL.href, upcoming: now < TOWNHALL.end },
     { slug: "boston-2026", title: BOSTON.title, when: "December 3, 2026", where: "Boston, Massachusetts", href: "/events/roundtables/boston", upcoming },
     { slug: "chicago-2026", title: "U.S. and Ghana Regional Business and Investment Roundtable", when: "November 12, 2026", where: "mHUB, Chicago, Illinois", href: "/events/roundtables/chicago", upcoming: false },
   ];

@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { RoundProgram } from "@/components/program/RoundProgram";
 import { useEventClock } from "@/hooks/useEventClock";
 import { currentRound } from "@/lib/rounds";
+import { TownhallProgram } from "@/components/events/TownhallProgram";
+import { TOWNHALL } from "@/lib/townhall";
 
 export const Route = createFileRoute("/{-$locale}/program")({
   head: () => {
@@ -23,5 +25,6 @@ export const Route = createFileRoute("/{-$locale}/program")({
 function CurrentProgram() {
   const now = useEventClock();
   const round = currentRound(now);
+  if (round.slug === TOWNHALL.slug) return <TownhallProgram past={now >= round.end} />;
   return <RoundProgram round={round} past={now >= round.end} />;
 }

@@ -34,7 +34,7 @@
 - [x] Boston Zoom meeting 84188935625 configured without a passcode
 - [x] Chicago event kept in full at /events/roundtables/chicago (old address forwards)
 - [x] Boston archive at /events/roundtables/boston and automatic Events Hub transition after December 3 at noon Eastern, checked in future-date browser simulation
-- [ ] Next round page: waiting on its date, venue, RSVP link and details
+- [x] Town hall: /events/townhall and active /program, flyer-based description, homepage promotion, Events and calendar entries; confirmed Eastern times, live Luma RSVP navigation, Boston archive preservation, 320/390/1735 layouts and 254 tests. Not published.
 - [ ] Testimonial names for 4 guests: waiting on correct spellings
 - [x] Press archive: corporate editorial layout, searchable coverage and individual article pages
 - [x] Press archive: verify supplied sources, preserve Chicago coverage, check mobile navigation

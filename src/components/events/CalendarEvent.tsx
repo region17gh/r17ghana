@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { calendarDate } from "@/lib/event-calendar";
 import type { Round } from "@/lib/rounds";
 import bostonFlyer from "@/assets/boston-ghana-investment-roundtable-flyer.jpg.asset.json";
+import { TOWNHALL } from "@/lib/townhall";
 
 export function CalendarEvent({ event }: { event: Round }) {
   const date = calendarDate(event);
@@ -10,7 +11,7 @@ export function CalendarEvent({ event }: { event: Round }) {
       <span>{date.month}</span><strong>{date.day}</strong>
     </time>
     <div className="calendar-event-copy">
-      <p className="r17-eyebrow">Business roundtable</p>
+      <p className="r17-eyebrow">{event.slug === TOWNHALL.slug ? "Community forum" : "Business roundtable"}</p>
       <h3 id={`event-${event.slug}`} className="program-h2">{event.title}</h3>
       <p className="calendar-event-theme">{event.theme}</p>
       <div className="calendar-details">
@@ -20,5 +21,6 @@ export function CalendarEvent({ event }: { event: Round }) {
       <Button href={event.rsvp} variant="gold" size="lg" aria-label={`RSVP for ${event.title} on Luma`}>RSVP on Luma ↗</Button>
     </div>
     {event.slug === "boston-2026" && <img className="calendar-flyer" src={bostonFlyer.url} alt="Boston-Ghana Investment Roundtable event flyer" loading="lazy" />}
+    {event.slug === TOWNHALL.slug && <img className="calendar-flyer" src={TOWNHALL.flyer} alt="Ghana Diaspora Community Town Hall event flyer" loading="lazy" />}
   </article>;
 }

@@ -37,6 +37,7 @@ import { Route as Char123LocaleChar125RegionIndexRouteImport } from './routes/{-
 import { Route as Char123LocaleChar125RegionDistrictRouteImport } from './routes/{-$locale}/$region/$district'
 import { Route as Char123LocaleChar125EventsIndexRouteImport } from './routes/{-$locale}/events.index'
 import { Route as Char123LocaleChar125EventsChicago2026RouteImport } from './routes/{-$locale}/events.chicago-2026'
+import { Route as Char123LocaleChar125EventsTownhallRouteImport } from './routes/{-$locale}/events.townhall'
 import { Route as Char123LocaleChar125JoinIndexRouteImport } from './routes/{-$locale}/join/index'
 import { Route as Char123LocaleChar125JoinRegisterRouteImport } from './routes/{-$locale}/join/register'
 import { Route as Char123LocaleChar125PressIndexRouteImport } from './routes/{-$locale}/press.index'
@@ -209,6 +210,12 @@ const Char123LocaleChar125EventsChicago2026Route =
     path: '/events/chicago-2026',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125EventsTownhallRoute =
+  Char123LocaleChar125EventsTownhallRouteImport.update({
+    id: '/events/townhall',
+    path: '/events/townhall',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 const Char123LocaleChar125JoinIndexRoute =
   Char123LocaleChar125JoinIndexRouteImport.update({
     id: '/join/',
@@ -291,6 +298,7 @@ export interface FileRoutesByFullPath {
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
   '/{-$locale}/$region/$district': typeof Char123LocaleChar125RegionDistrictRoute
   '/{-$locale}/events/chicago-2026': typeof Char123LocaleChar125EventsChicago2026Route
+  '/{-$locale}/events/townhall': typeof Char123LocaleChar125EventsTownhallRoute
   '/{-$locale}/join/register': typeof Char123LocaleChar125JoinRegisterRoute
   '/{-$locale}/press/$slug': typeof Char123LocaleChar125PressSlugRoute
   '/{-$locale}/program/thank-you': typeof Char123LocaleChar125ProgramThankYouRoute
@@ -328,6 +336,7 @@ export interface FileRoutesByTo {
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
   '/{-$locale}/$region/$district': typeof Char123LocaleChar125RegionDistrictRoute
   '/{-$locale}/events/chicago-2026': typeof Char123LocaleChar125EventsChicago2026Route
+  '/{-$locale}/events/townhall': typeof Char123LocaleChar125EventsTownhallRoute
   '/{-$locale}/join/register': typeof Char123LocaleChar125JoinRegisterRoute
   '/{-$locale}/press/$slug': typeof Char123LocaleChar125PressSlugRoute
   '/{-$locale}/program/thank-you': typeof Char123LocaleChar125ProgramThankYouRoute
@@ -368,6 +377,7 @@ export interface FileRoutesById {
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
   '/{-$locale}/$region/$district': typeof Char123LocaleChar125RegionDistrictRoute
   '/{-$locale}/events/chicago-2026': typeof Char123LocaleChar125EventsChicago2026Route
+  '/{-$locale}/events/townhall': typeof Char123LocaleChar125EventsTownhallRoute
   '/{-$locale}/join/register': typeof Char123LocaleChar125JoinRegisterRoute
   '/{-$locale}/press/$slug': typeof Char123LocaleChar125PressSlugRoute
   '/{-$locale}/program_/thank-you': typeof Char123LocaleChar125ProgramThankYouRoute
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/__mockup/preview/$'
     | '/{-$locale}/$region/$district'
     | '/{-$locale}/events/chicago-2026'
+    | '/{-$locale}/events/townhall'
     | '/{-$locale}/join/register'
     | '/{-$locale}/press/$slug'
     | '/{-$locale}/program/thank-you'
@@ -446,6 +457,7 @@ export interface FileRouteTypes {
     | '/__mockup/preview/$'
     | '/{-$locale}/$region/$district'
     | '/{-$locale}/events/chicago-2026'
+    | '/{-$locale}/events/townhall'
     | '/{-$locale}/join/register'
     | '/{-$locale}/press/$slug'
     | '/{-$locale}/program/thank-you'
@@ -485,6 +497,7 @@ export interface FileRouteTypes {
     | '/__mockup/preview/$'
     | '/{-$locale}/$region/$district'
     | '/{-$locale}/events/chicago-2026'
+    | '/{-$locale}/events/townhall'
     | '/{-$locale}/join/register'
     | '/{-$locale}/press/$slug'
     | '/{-$locale}/program_/thank-you'
@@ -711,6 +724,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125EventsChicago2026RouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
+    '/{-$locale}/events/townhall': {
+      id: '/{-$locale}/events/townhall'
+      path: '/events/townhall'
+      fullPath: '/{-$locale}/events/townhall'
+      preLoaderRoute: typeof Char123LocaleChar125EventsTownhallRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
     '/{-$locale}/join/': {
       id: '/{-$locale}/join/'
       path: '/join'
@@ -821,6 +841,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
   Char123LocaleChar125RegionDistrictRoute: typeof Char123LocaleChar125RegionDistrictRoute
   Char123LocaleChar125EventsChicago2026Route: typeof Char123LocaleChar125EventsChicago2026Route
+  Char123LocaleChar125EventsTownhallRoute: typeof Char123LocaleChar125EventsTownhallRoute
   Char123LocaleChar125JoinRegisterRoute: typeof Char123LocaleChar125JoinRegisterRoute
   Char123LocaleChar125ProgramThankYouRoute: typeof Char123LocaleChar125ProgramThankYouRoute
   Char123LocaleChar125RegionsRegionRoute: typeof Char123LocaleChar125RegionsRegionRoute
@@ -847,6 +868,8 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
       Char123LocaleChar125RegionDistrictRoute,
     Char123LocaleChar125EventsChicago2026Route:
       Char123LocaleChar125EventsChicago2026Route,
+    Char123LocaleChar125EventsTownhallRoute:
+      Char123LocaleChar125EventsTownhallRoute,
     Char123LocaleChar125JoinRegisterRoute:
       Char123LocaleChar125JoinRegisterRoute,
     Char123LocaleChar125ProgramThankYouRoute:

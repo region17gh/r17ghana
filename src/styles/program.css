@@ -1,4 +1,9 @@
 /* Event program page: editorial, no boxes. Hierarchy from type and space. */
+.townhall-invitation { background: var(--navy-700); color: var(--text-on-inverse); }
+.townhall-invitation .townhall-link { color: var(--text-on-inverse); }
+.townhall-invitation .r17-eyebrow { color: var(--gold-400); }
+.townhall-masthead { max-width: var(--page-max); margin-inline: auto; margin-block-end: var(--space-10); }
+.townhall-logo { height: var(--space-10); width: auto; }
 .program-page { width: 100%; max-width: var(--page-max); margin-inline: auto; padding-block: var(--space-10); padding-inline: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); }
 .program-page p { margin: 0; }
 .program-eyebrow { color: var(--gold-700); }
