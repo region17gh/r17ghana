@@ -6,7 +6,7 @@ DECLARE
  receipt text:=repeat('a',64); voter text:=repeat('b',64);
  operator_uid uuid; outsider_uid uuid:=gen_random_uuid();
  reply_id uuid; reply_key uuid:=gen_random_uuid();
- total integer; blocked boolean; table_name text; passed integer:=0;
+ total integer; first_support integer; second_support integer; blocked boolean; table_name text; passed integer:=0;
 BEGIN
  SELECT m.user_id INTO operator_uid FROM public.members m JOIN public.roles r ON r.member_id=m.id
  WHERE m.user_id IS NOT NULL AND r.state='active' AND r.role_slug='platform-operator'
@@ -59,7 +59,9 @@ BEGIN
   IF NOT EXISTS(SELECT 1 FROM public.public_event_questions WHERE id=private_q AND display_name='Anonymous' AND event_slug='boston-2026')
   OR EXISTS(SELECT 1 FROM public.public_event_questions WHERE id=private_q AND event_slug='townhall-2026')
   THEN RAISE EXCEPTION 'FAIL: event isolation and anonymous name'; END IF; passed:=passed+1;
-  IF public.support_event_question(q,voter)<>1 OR public.support_event_question(q,voter)<>1
+  first_support:=public.support_event_question(q,voter);
+  second_support:=public.support_event_question(q,voter);
+  IF first_support<>1 OR second_support<>1
   OR (SELECT count(*) FROM public.event_question_upvotes WHERE question_id=q)<>1
   THEN RAISE EXCEPTION 'FAIL: support deduplication'; END IF; passed:=passed+1;
   PERFORM set_config('role','anon',true);
