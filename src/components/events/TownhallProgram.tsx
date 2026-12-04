@@ -18,7 +18,9 @@ export function TownhallProgram({ past }: { past: boolean }) {
       <p className="program-meta">{TOWNHALL.dateLine}</p>
       <address className="program-meta">{TOWNHALL.venue.join(", ")}</address>
       <p className="program-note">Doors open at 6:30 pm Eastern. Program starts at 7:00 pm.</p>
-      {!past && <div className="program-links"><Button href={TOWNHALL.rsvp} variant="gold" size="lg">RSVP on Luma ↗</Button></div>}
+      {!past && <div className="program-links"><Button href={TOWNHALL.rsvp} variant="gold" size="lg">RSVP on Luma ↗</Button>
+        <Button href={`${localePath(locale, "/ask")}?event=${TOWNHALL.slug}`} variant="secondary" size="lg">Submit a question</Button></div>}
+      {!past && <p className="program-note">Send a question for the Ambassador and hosts before or during the town hall. Questions you allow to be published appear on a live board others can support.</p>}
       <section className="program-section program-speakers" aria-label="Event flyer and description">
         <a href={TOWNHALL.flyer} target="_blank" rel="noopener noreferrer" aria-label="Open the town hall flyer">
           <img className="landing-photo" src={TOWNHALL.flyer} width={706} height={882} alt="Town hall flyer featuring H.E. Victor Emmanuel Smith, December 4 at Harvard Business School" />
