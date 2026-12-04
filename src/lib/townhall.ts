@@ -15,9 +15,9 @@ export const TOWNHALL = {
   contact: "info@r17gh.com",
   partners: ["Africa Business Club at Harvard Business School", "Ghana Association of Greater Boston"],
   about: [
-    "Join H.E. Victor Emmanuel Smith, Ambassador of Ghana to the United States, for a business conversation and diaspora community forum at Harvard Business School.",
-    "Presented by the Africa Business Club at Harvard Business School, in collaboration with the Ghana Association of Greater Boston, the gathering brings the community together for dialogue about Ghana, business and diaspora connections.",
-    "Doors open at 6:30 pm and the program starts at 7:00 pm Eastern. A reception with food from RedRed Kitchen follows. The flyer lists space for 100 guests. Please RSVP through Luma.",
+    "Ghana declared the global African diaspora its seventeenth region in December 2025. A town hall is how that declaration becomes a conversation: Ghanaians living in the United States, African professionals in the Boston area, students, and friends of Ghana, in one room with the Ambassador.",
+    "The forum follows the Boston-Ghana Investment Roundtable held the day before, where the Ghana Investment Promotion Authority presented Ghana's current investment rules. Here the discussion turns to the community itself: how a diaspora organizes, how businesses and institutions find each other, and how members stay close to Ghana's economic life.",
+    "The room is deliberately mixed: Ghanaians abroad and at home, continental Africans, and allies with no African link, all with the same standing. The forum is open to anyone who intends to work with Ghana.",
   ],
   speakerIds: ["victor-smith"],
   flyer: flyer.url,
