@@ -30,7 +30,6 @@ export function TownhallProgram({ past }: { past: boolean }) {
           <p className="program-note">Africa Business Club is a student club at Harvard Business School.</p>
           <h2 className="program-h2">Featured speaker</h2>
           <p>H.E. Victor Emmanuel Smith<br />Ambassador of Ghana to the United States</p>
-          <p className="program-note">Venue and reception details are from the event flyer. Luma currently lists the location as “To Be Announced”; check your registration confirmation for updates.</p>
         </div>
       </section>
       <section className="program-section">
