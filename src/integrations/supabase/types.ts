@@ -989,6 +989,193 @@ export type Database = {
           },
         ]
       }
+      event_question_consents: {
+        Row: {
+          created_at: string
+          granted_at: string
+          id: string
+          mechanism: string
+          policy_version: string
+          purpose: string
+          question_id: string
+          revoked_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          granted_at?: string
+          id?: string
+          mechanism: string
+          policy_version: string
+          purpose: string
+          question_id: string
+          revoked_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          granted_at?: string
+          id?: string
+          mechanism?: string
+          policy_version?: string
+          purpose?: string
+          question_id?: string
+          revoked_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_question_consents_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "event_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_question_receipts: {
+        Row: {
+          created_at: string
+          question_id: string
+          receipt_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          question_id: string
+          receipt_hash: string
+        }
+        Update: {
+          created_at?: string
+          question_id?: string
+          receipt_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_question_receipts_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
+            referencedRelation: "event_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_question_replies: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          idempotency_key: string
+          operator_user_id: string
+          question_id: string
+          sent_at: string | null
+          state: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          idempotency_key: string
+          operator_user_id: string
+          question_id: string
+          sent_at?: string | null
+          state?: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          idempotency_key?: string
+          operator_user_id?: string
+          question_id?: string
+          sent_at?: string | null
+          state?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_question_replies_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "event_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_question_upvotes: {
+        Row: {
+          created_at: string
+          question_id: string
+          voter_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          question_id: string
+          voter_hash: string
+        }
+        Update: {
+          created_at?: string
+          question_id?: string
+          voter_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_question_upvotes_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "event_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_questions: {
+        Row: {
+          created_at: string
+          event_slug: string
+          first_name: string
+          follow_up_state: string
+          id: string
+          is_in_meeting: boolean
+          last_name: string
+          question: string
+          reply_email: string | null
+          state: string
+          submission_key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_slug: string
+          first_name: string
+          follow_up_state?: string
+          id?: string
+          is_in_meeting?: boolean
+          last_name: string
+          question: string
+          reply_email?: string | null
+          state?: string
+          submission_key: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          event_slug?: string
+          first_name?: string
+          follow_up_state?: string
+          id?: string
+          is_in_meeting?: boolean
+          last_name?: string
+          question?: string
+          reply_email?: string | null
+          state?: string
+          submission_key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       event_segments: {
         Row: {
           created_at: string
@@ -3740,6 +3927,48 @@ export type Database = {
         }
         Relationships: []
       }
+      public_event_questions: {
+        Row: {
+          created_at: string
+          display_name: string
+          event_slug: string
+          id: string
+          question: string
+          state: string
+          support_count: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at: string
+          display_name?: string
+          event_slug: string
+          id: string
+          question: string
+          state: string
+          support_count?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          event_slug?: string
+          id?: string
+          question?: string
+          state?: string
+          support_count?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "public_event_questions_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "event_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       publication_depths: {
         Row: {
           description: string
@@ -4497,6 +4726,10 @@ export type Database = {
         Returns: Json
       }
       event_funnel: { Args: { p_offering: string }; Returns: Json }
+      event_question_permission: {
+        Args: { p_id: string; p_purpose: string }
+        Returns: boolean
+      }
       expire_declarations: { Args: Record<PropertyKey, never>; Returns: number }
       generate_matches_for_declaration: {
         Args: { p_decl: string }
@@ -4727,6 +4960,14 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      queue_event_question_reply: {
+        Args: { p_body: string; p_id: string; p_idempotency_key: string }
+        Returns: string
+      }
+      refresh_public_event_question: {
+        Args: { p_id: string }
+        Returns: undefined
+      }
       region_payload: { Args: { p_slug: string }; Returns: Json }
       register_member: {
         Args: {
@@ -4792,11 +5033,31 @@ export type Database = {
         Args: { p_confirm?: boolean; p_email: string }
         Returns: Json
       }
+      review_event_question: {
+        Args: { p_follow_up_state: string; p_id: string; p_state: string }
+        Returns: undefined
+      }
       set_notifier_secret: {
         Args: { p_name: string; p_value: string }
         Returns: string
       }
       slug_part: { Args: { t: string }; Returns: string }
+      submit_event_question: {
+        Args: {
+          p_display_first_name?: boolean
+          p_email_reply?: boolean
+          p_event_slug: string
+          p_first_name: string
+          p_is_in_meeting: boolean
+          p_last_name: string
+          p_publish_question?: boolean
+          p_question: string
+          p_receipt_hash: string
+          p_reply_email?: string
+          p_submission_key: string
+        }
+        Returns: string
+      }
       submit_investor_interest_step1: {
         Args: {
           p_connection: Database["public"]["Enums"]["connection_type"]
@@ -4825,6 +5086,10 @@ export type Database = {
           basis: string
           handle: string
         }[]
+      }
+      support_event_question: {
+        Args: { p_id: string; p_voter_hash: string }
+        Returns: number
       }
       suppress_address: {
         Args: { p_address: string; p_detail?: string; p_reason: string }
@@ -4869,6 +5134,10 @@ export type Database = {
       }
       verify_drain_secret: { Args: { p_token: string }; Returns: boolean }
       withdraw_declaration: { Args: { p_declaration: string }; Returns: Json }
+      withdraw_event_question_permission: {
+        Args: { p_id: string; p_purpose: string; p_receipt_hash: string }
+        Returns: boolean
+      }
     }
     Enums: {
       been_to_ghana:
