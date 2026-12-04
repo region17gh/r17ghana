@@ -19,7 +19,7 @@ export function AskForm({ eventSlug, receipt }: { eventSlug: string; receipt: st
         <Field label="Last name" required><Input autoComplete="family-name" value={form.lastName} onChange={(e) => f.set("lastName", e.target.value)} maxLength={100} required disabled={f.busy} /></Field>
       </div>
       <Field label="Your question" required><Textarea value={form.question} onChange={(e) => f.set("question", e.target.value)} rows={4} minLength={3} maxLength={2000} required disabled={f.busy} /></Field>
-      {!f.general && form.inMeeting && <Checkbox checked={form.emailReply} onChange={(v) => f.set("emailReply", v)} disabled={f.busy} label="I would also like a reply by email" />}
+      {!f.general && form.inMeeting && <Checkbox checked={form.emailReply} onChange={(v) => f.set("emailReply", v)} disabled={f.busy} label="I would also like a reply by email (optional)" />}
       {reply && <Field label="Email" required hint="Used only to reply to this question. We will respond as soon as we can; we cannot promise a time.">
         <Input type="email" autoComplete="email" value={form.email} onChange={(e) => f.set("email", e.target.value)} maxLength={254} required disabled={f.busy} />
       </Field>}

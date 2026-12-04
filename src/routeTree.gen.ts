@@ -19,7 +19,7 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as AuthenticatedBostonQuestionsRouteImport } from './routes/_authenticated/boston-questions'
 import { Route as AuthenticatedInvestorInboxRouteImport } from './routes/_authenticated/investor-inbox'
 import { Route as AuthenticatedPublicationsRouteImport } from './routes/_authenticated/publications'
-import { Route as AuthenticatedQuestionsRouteImport } from './routes/_authenticated/questions'
+import { Route as AuthenticatedTeamQuestionsRouteImport } from './routes/_authenticated/team-questions'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125AskRouteImport } from './routes/{-$locale}/ask'
 import { Route as Char123LocaleChar125CalendarRouteImport } from './routes/{-$locale}/calendar'
@@ -30,6 +30,7 @@ import { Route as Char123LocaleChar125InvestRouteImport } from './routes/{-$loca
 import { Route as Char123LocaleChar125LiveRouteImport } from './routes/{-$locale}/live'
 import { Route as Char123LocaleChar125PressRouteImport } from './routes/{-$locale}/press'
 import { Route as Char123LocaleChar125ProgramRouteImport } from './routes/{-$locale}/program'
+import { Route as Char123LocaleChar125QuestionsRouteImport } from './routes/{-$locale}/questions'
 import { Route as Char123LocaleChar125SigninRouteImport } from './routes/{-$locale}/signin'
 import { Route as Char123LocaleChar125VerifyRouteImport } from './routes/{-$locale}/verify'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -106,11 +107,12 @@ const AuthenticatedPublicationsRoute =
     path: '/publications',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedQuestionsRoute = AuthenticatedQuestionsRouteImport.update({
-  id: '/questions',
-  path: '/questions',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
+const AuthenticatedTeamQuestionsRoute =
+  AuthenticatedTeamQuestionsRouteImport.update({
+    id: '/team-questions',
+    path: '/team-questions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const Char123LocaleChar125IndexRoute =
   Char123LocaleChar125IndexRouteImport.update({
     id: '/',
@@ -167,6 +169,12 @@ const Char123LocaleChar125ProgramRoute =
   Char123LocaleChar125ProgramRouteImport.update({
     id: '/program',
     path: '/program',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125QuestionsRoute =
+  Char123LocaleChar125QuestionsRouteImport.update({
+    id: '/questions',
+    path: '/questions',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
 const Char123LocaleChar125SigninRoute =
@@ -300,7 +308,7 @@ export interface FileRoutesByFullPath {
   '/boston-questions': typeof AuthenticatedBostonQuestionsRoute
   '/investor-inbox': typeof AuthenticatedInvestorInboxRoute
   '/publications': typeof AuthenticatedPublicationsRoute
-  '/questions': typeof AuthenticatedQuestionsRoute
+  '/team-questions': typeof AuthenticatedTeamQuestionsRoute
   '/{-$locale}/ask': typeof Char123LocaleChar125AskRoute
   '/{-$locale}/calendar': typeof Char123LocaleChar125CalendarRoute
   '/{-$locale}/declare': typeof Char123LocaleChar125DeclareRoute
@@ -310,6 +318,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/live': typeof Char123LocaleChar125LiveRoute
   '/{-$locale}/press': typeof Char123LocaleChar125PressRouteWithChildren
   '/{-$locale}/program': typeof Char123LocaleChar125ProgramRoute
+  '/{-$locale}/questions': typeof Char123LocaleChar125QuestionsRoute
   '/{-$locale}/signin': typeof Char123LocaleChar125SigninRoute
   '/{-$locale}/verify': typeof Char123LocaleChar125VerifyRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
@@ -342,7 +351,7 @@ export interface FileRoutesByTo {
   '/boston-questions': typeof AuthenticatedBostonQuestionsRoute
   '/investor-inbox': typeof AuthenticatedInvestorInboxRoute
   '/publications': typeof AuthenticatedPublicationsRoute
-  '/questions': typeof AuthenticatedQuestionsRoute
+  '/team-questions': typeof AuthenticatedTeamQuestionsRoute
   '/{-$locale}/ask': typeof Char123LocaleChar125AskRoute
   '/{-$locale}/calendar': typeof Char123LocaleChar125CalendarRoute
   '/{-$locale}/declare': typeof Char123LocaleChar125DeclareRoute
@@ -351,6 +360,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/invest': typeof Char123LocaleChar125InvestRoute
   '/{-$locale}/live': typeof Char123LocaleChar125LiveRoute
   '/{-$locale}/program': typeof Char123LocaleChar125ProgramRoute
+  '/{-$locale}/questions': typeof Char123LocaleChar125QuestionsRoute
   '/{-$locale}/signin': typeof Char123LocaleChar125SigninRoute
   '/{-$locale}/verify': typeof Char123LocaleChar125VerifyRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
@@ -385,7 +395,7 @@ export interface FileRoutesById {
   '/_authenticated/boston-questions': typeof AuthenticatedBostonQuestionsRoute
   '/_authenticated/investor-inbox': typeof AuthenticatedInvestorInboxRoute
   '/_authenticated/publications': typeof AuthenticatedPublicationsRoute
-  '/_authenticated/questions': typeof AuthenticatedQuestionsRoute
+  '/_authenticated/team-questions': typeof AuthenticatedTeamQuestionsRoute
   '/{-$locale}/ask': typeof Char123LocaleChar125AskRoute
   '/{-$locale}/calendar': typeof Char123LocaleChar125CalendarRoute
   '/{-$locale}/declare': typeof Char123LocaleChar125DeclareRoute
@@ -395,6 +405,7 @@ export interface FileRoutesById {
   '/{-$locale}/live': typeof Char123LocaleChar125LiveRoute
   '/{-$locale}/press': typeof Char123LocaleChar125PressRouteWithChildren
   '/{-$locale}/program': typeof Char123LocaleChar125ProgramRoute
+  '/{-$locale}/questions': typeof Char123LocaleChar125QuestionsRoute
   '/{-$locale}/signin': typeof Char123LocaleChar125SigninRoute
   '/{-$locale}/verify': typeof Char123LocaleChar125VerifyRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
@@ -430,7 +441,7 @@ export interface FileRouteTypes {
     | '/boston-questions'
     | '/investor-inbox'
     | '/publications'
-    | '/questions'
+    | '/team-questions'
     | '/{-$locale}/ask'
     | '/{-$locale}/calendar'
     | '/{-$locale}/declare'
@@ -440,6 +451,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/live'
     | '/{-$locale}/press'
     | '/{-$locale}/program'
+    | '/{-$locale}/questions'
     | '/{-$locale}/signin'
     | '/{-$locale}/verify'
     | '/{-$locale}/'
@@ -472,7 +484,7 @@ export interface FileRouteTypes {
     | '/boston-questions'
     | '/investor-inbox'
     | '/publications'
-    | '/questions'
+    | '/team-questions'
     | '/{-$locale}/ask'
     | '/{-$locale}/calendar'
     | '/{-$locale}/declare'
@@ -481,6 +493,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/invest'
     | '/{-$locale}/live'
     | '/{-$locale}/program'
+    | '/{-$locale}/questions'
     | '/{-$locale}/signin'
     | '/{-$locale}/verify'
     | '/{-$locale}'
@@ -514,7 +527,7 @@ export interface FileRouteTypes {
     | '/_authenticated/boston-questions'
     | '/_authenticated/investor-inbox'
     | '/_authenticated/publications'
-    | '/_authenticated/questions'
+    | '/_authenticated/team-questions'
     | '/{-$locale}/ask'
     | '/{-$locale}/calendar'
     | '/{-$locale}/declare'
@@ -524,6 +537,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/live'
     | '/{-$locale}/press'
     | '/{-$locale}/program'
+    | '/{-$locale}/questions'
     | '/{-$locale}/signin'
     | '/{-$locale}/verify'
     | '/{-$locale}/'
@@ -634,11 +648,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPublicationsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/questions': {
-      id: '/_authenticated/questions'
-      path: '/questions'
-      fullPath: '/questions'
-      preLoaderRoute: typeof AuthenticatedQuestionsRouteImport
+    '/_authenticated/team-questions': {
+      id: '/_authenticated/team-questions'
+      path: '/team-questions'
+      fullPath: '/team-questions'
+      preLoaderRoute: typeof AuthenticatedTeamQuestionsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/{-$locale}/': {
@@ -709,6 +723,13 @@ declare module '@tanstack/react-router' {
       path: '/program'
       fullPath: '/{-$locale}/program'
       preLoaderRoute: typeof Char123LocaleChar125ProgramRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/questions': {
+      id: '/{-$locale}/questions'
+      path: '/questions'
+      fullPath: '/{-$locale}/questions'
+      preLoaderRoute: typeof Char123LocaleChar125QuestionsRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/signin': {
@@ -858,14 +879,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedBostonQuestionsRoute: typeof AuthenticatedBostonQuestionsRoute
   AuthenticatedInvestorInboxRoute: typeof AuthenticatedInvestorInboxRoute
   AuthenticatedPublicationsRoute: typeof AuthenticatedPublicationsRoute
-  AuthenticatedQuestionsRoute: typeof AuthenticatedQuestionsRoute
+  AuthenticatedTeamQuestionsRoute: typeof AuthenticatedTeamQuestionsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBostonQuestionsRoute: AuthenticatedBostonQuestionsRoute,
   AuthenticatedInvestorInboxRoute: AuthenticatedInvestorInboxRoute,
   AuthenticatedPublicationsRoute: AuthenticatedPublicationsRoute,
-  AuthenticatedQuestionsRoute: AuthenticatedQuestionsRoute,
+  AuthenticatedTeamQuestionsRoute: AuthenticatedTeamQuestionsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -897,6 +918,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125LiveRoute: typeof Char123LocaleChar125LiveRoute
   Char123LocaleChar125PressRoute: typeof Char123LocaleChar125PressRouteWithChildren
   Char123LocaleChar125ProgramRoute: typeof Char123LocaleChar125ProgramRoute
+  Char123LocaleChar125QuestionsRoute: typeof Char123LocaleChar125QuestionsRoute
   Char123LocaleChar125SigninRoute: typeof Char123LocaleChar125SigninRoute
   Char123LocaleChar125VerifyRoute: typeof Char123LocaleChar125VerifyRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
@@ -924,6 +946,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125LiveRoute: Char123LocaleChar125LiveRoute,
     Char123LocaleChar125PressRoute: Char123LocaleChar125PressRouteWithChildren,
     Char123LocaleChar125ProgramRoute: Char123LocaleChar125ProgramRoute,
+    Char123LocaleChar125QuestionsRoute: Char123LocaleChar125QuestionsRoute,
     Char123LocaleChar125SigninRoute: Char123LocaleChar125SigninRoute,
     Char123LocaleChar125VerifyRoute: Char123LocaleChar125VerifyRoute,
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,

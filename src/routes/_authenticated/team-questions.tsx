@@ -5,7 +5,7 @@ import { useAdminAccess } from "@/hooks/useAdminAccess";
 import { usePressArticleFocus } from "@/hooks/usePressArticleFocus";
 import { defaultAskEvent } from "@/lib/ask";
 
-export const Route = createFileRoute("/_authenticated/questions")({
+export const Route = createFileRoute("/_authenticated/team-questions")({
   head: () => ({ meta: [
     { title: "Event questions | Region 17 Ghana" },
     { name: "description", content: "Private team dashboard for reviewing event questions." },

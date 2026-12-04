@@ -9,7 +9,7 @@ export function AdminLogin() {
   const f = useAdminAccess(false);
   const heading = usePressArticleFocus(f.session.data ? "admin-panel" : "admin-signin");
   if (f.session.data) return <main className="events-hub">
-    <div className="program-links"><Link to="/{-$locale}/events" params={{ locale: undefined }}>Region 17 events</Link><Button href="/questions" size="lg">Event questions dashboard</Button><Button size="lg" variant="secondary" onClick={() => void f.signOut()}>Sign out</Button></div>
+    <div className="program-links"><Link to="/{-$locale}/events" params={{ locale: undefined }}>Region 17 events</Link><Button href="/team-questions" size="lg">Event questions dashboard</Button><Button size="lg" variant="secondary" onClick={() => void f.signOut()}>Sign out</Button></div>
     <h1 ref={heading} tabIndex={-1} className="program-h1">Publication panel</h1><PublicationReview />
   </main>;
   return <main className="events-hub">
