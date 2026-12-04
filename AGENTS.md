@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Universal guest questions use service-only submission/support/withdrawal RPCs behind validated server actions; operator review runs with RLS-scoped permissions, and an append-only consent ledger drives the safe public projection so names, emails and receipt hashes never enter the public board.
+
 - The Diaspora FAQ uses a browser-safe, source-linked topic catalog and native disclosure controls at /faq; keep investment summaries tied to dated official sources and separate community registration from business and immigration approvals.
 
 - The town hall uses one flyer-and-Luma catalog and a shared event presentation at /program and its permanent event address; its homepage promotion stays separate from Boston's RSVP email and Zoom configuration so the new event never inherits Boston's online room.
