@@ -15,9 +15,9 @@ export const TOWNHALL = {
   contact: "info@r17gh.com",
   partners: ["Africa Business Club at Harvard Business School", "Ghana Association of Greater Boston"],
   about: [
-    "Ghana declared the global African diaspora its seventeenth region in December 2025. A town hall is how that declaration becomes a conversation: Ghanaians living in the United States, African professionals in the Boston area, students, and friends of Ghana, in one room with the Ambassador.",
-    "The forum follows the Boston-Ghana Investment Roundtable held the day before, where the Ghana Investment Promotion Authority presented Ghana's current investment rules. Here the discussion turns to the community itself: how a diaspora organizes, how businesses and institutions find each other, and how members stay close to Ghana's economic life.",
-    "The room is deliberately mixed: Ghanaians abroad and at home, continental Africans, and allies with no African link, all with the same standing. The forum is open to anyone who intends to work with Ghana.",
+    "A diaspora community forum: people of African descent living in the United States, continental Africans, students, and allies, in one room to talk about what a dispersed community can build.",
+    "Ghana named the global African diaspora its seventeenth region in December 2025. That idea is wider than one nation's citizens abroad. It treats people dispersed from Africa as a community with standing, whatever their passport or how many generations have passed. This forum is that idea in a local room.",
+    "The room is deliberately mixed: Ghanaians abroad and at home, other African communities in New England, students, and allies with no African link, all with the same standing. The conversation runs from business and institutions to how a diaspora organizes itself.",
   ],
   speakerIds: ["victor-smith"],
   flyer: flyer.url,
