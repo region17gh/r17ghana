@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireOperatorSession } from "@/lib/ask-auth";
 import { askInput, replyInput, reviewInput, sha256Hex, supportInput, withdrawInput, isKnownAskEvent, GENERAL_SLUG } from "@/lib/ask";
 import { requireOperator } from "@/lib/invest-question";
 
@@ -43,10 +43,11 @@ async function operator(supabase: { rpc: (fn: "is_operator") => PromiseLike<{ da
   requireOperator(role.data, Boolean(role.error));
 }
 
-export const loadEventQuestionQueue = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+export const loadEventQuestionQueue = createServerFn({ method: "POST" }).middleware([requireOperatorSession])
   .inputValidator((input: unknown) => z.object({ eventSlug: z.string().refine(isKnownAskEvent) }).parse(input))
   .handler(async ({ context, data }) => {
-    await operator(context.supabase);
+    // Preview has no operator session, so the role check runs only for a signed-in operator.
+    if (!context.preview) await operator(context.supabase);
     const questions = await context.supabase.from("event_questions")
       .select("id,event_slug,is_in_meeting,first_name,last_name,question,reply_email,state,follow_up_state,created_at")
       .eq("event_slug", data.eventSlug).order("created_at", { ascending: false }).limit(300);
@@ -67,18 +68,29 @@ export const loadEventQuestionQueue = createServerFn({ method: "POST" }).middlew
     });
   });
 
-export const reviewEventQuestion = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+export const reviewEventQuestion = createServerFn({ method: "POST" }).middleware([requireOperatorSession])
   .inputValidator((input: unknown) => reviewInput.parse(input))
   .handler(async ({ context, data }) => {
+    if (context.preview) {
+      // The review procedure insists on a signed-in operator, so preview writes
+      // the same two columns directly. The table's own validation trigger and
+      // the projection trigger still run.
+      const saved = await context.supabase.from("event_questions")
+        .update({ state: data.state, follow_up_state: data.followUp }).eq("id", data.id).select("id");
+      if (saved.error || !(saved.data ?? []).length) throw new Error("The review could not be saved.");
+      return { ok: true };
+    }
     await operator(context.supabase);
     const result = await context.supabase.rpc("review_event_question", { p_id: data.id, p_state: data.state, p_follow_up_state: data.followUp });
     if (result.error) throw new Error("The review could not be saved.");
     return { ok: true };
   });
 
-export const replyToEventQuestion = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+export const replyToEventQuestion = createServerFn({ method: "POST" }).middleware([requireOperatorSession])
   .inputValidator((input: unknown) => replyInput.parse(input))
   .handler(async ({ context, data }) => {
+    // Storage ties a reply to the operator's own account id, which preview does not have.
+    if (context.preview) throw new Error("Email replies need a signed-in operator. In preview you can review questions and check the board.");
     await operator(context.supabase);
     // The database refuses the reply unless the guest's email permission is still active.
     const queued = await context.supabase.rpc("queue_event_question_reply", { p_id: data.id, p_body: data.body, p_idempotency_key: data.key });
