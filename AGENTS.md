@@ -1,6 +1,7 @@
 # Architecture rules
 
 - The town hall uses one flyer-and-Luma catalog and a shared event presentation at /program and its permanent event address; its homepage promotion stays separate from Boston's RSVP email and Zoom configuration so the new event never inherits Boston's online room.
+- The town hall's roundtable invitation reads posters and durations from Boston's recording catalogs and links to its existing video headings, keeping media and captions on the shared Boston page without duplicating players.
 
 - Boston's Ambassador spotlight and GIPA presentation reuse the program video player and shared recording catalogs on current and archive pages; each excerpt has its own time-offset English caption track, so edits remain consistent without changing Chicago.
 

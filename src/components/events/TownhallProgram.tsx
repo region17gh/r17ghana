@@ -4,6 +4,7 @@ import { PanBand } from "@/design-system/region-17-ghana-design-system-e3e62f";
 import { usePressArticleFocus } from "@/hooks/usePressArticleFocus";
 import { localePath, useI18n } from "@/i18n";
 import { TOWNHALL } from "@/lib/townhall";
+import { TownhallRoundtable } from "@/components/events/TownhallRoundtable";
 
 export function TownhallProgram({ past }: { past: boolean }) {
   const { locale, t } = useI18n();
@@ -32,6 +33,7 @@ export function TownhallProgram({ past }: { past: boolean }) {
           <p>H.E. Victor Emmanuel Smith<br />Ambassador of Ghana to the United States</p>
         </div>
       </section>
+      <TownhallRoundtable />
       <section className="program-section">
         <h2 className="program-h2">Stay connected</h2>
         <p>Contact Region 17 at <a href={`mailto:${TOWNHALL.contact}`}>{TOWNHALL.contact}</a>.</p>

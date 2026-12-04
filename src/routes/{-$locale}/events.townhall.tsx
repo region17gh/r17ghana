@@ -10,6 +10,8 @@ export const Route = createFileRoute("/{-$locale}/events/townhall")({
     { property: "og:title", content: TOWNHALL.title },
     { property: "og:description", content: TOWNHALL.about[0] },
     { property: "og:type", content: "website" },
+    { property: "og:image", content: TOWNHALL.flyer },
+    { name: "twitter:image", content: TOWNHALL.flyer },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: TownhallEvent,

@@ -11,6 +11,7 @@ export function TownhallInvitation() {
   return <section className="landing-section townhall-invitation" aria-labelledby="townhall-title">
     <div className="landing-masthead townhall-masthead">
       <Link to={localePath(locale, "/")} aria-label="Region 17 Ghana home"><img className="townhall-logo" src={logo.url} width={1628} height={380} alt="Region 17 Ghana" /></Link>
+      <nav aria-label="Featured event"><Button href={localePath(locale, "/program")} variant="inverse" size="lg" iconAfter="arrow-right">Program</Button></nav>
     </div>
     <div className="landing-event">
       <Link to={localePath(locale, "/events/townhall")} aria-label="Explore the Ghana Diaspora Community Town Hall">

@@ -1,3 +1,4 @@
+- [x] Restore a prominent homepage Program button and add an editorial Boston recording invitation to both town hall views; desktop/320/390 navigation, posters, narrow layouts and 13 relevant tests checked. Not published.
 - [x] Watch page: existing Boston question form and approved live feed beside the stream on desktop and below it on phones; form controls, empty public feed, narrow layouts and 232 tests checked.
 - [x] Summit: published-only player added to Boston page; existing live coverage plays (duration 2h46m35s, advancing without errors). Continuous full-length viewing unverified; local preview crashed during new event-page checks.
 - [x] Admin: inline signed-in panel and staged live-page previews using shared public renderers; 232 tests pass. Signed-in verification blocked by unavailable external account sessions.

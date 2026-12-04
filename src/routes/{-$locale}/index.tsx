@@ -10,6 +10,7 @@ import { PanBand } from "@/design-system/region-17-ghana-design-system-e3e62f";
 import { Button } from "@/components/ui/Button";
 import { localePath, useI18n } from "@/i18n";
 import { clearLinkError, currentLinkError, type LinkProblem } from "@/lib/auth/linkError";
+import { TOWNHALL } from "@/lib/townhall";
 
 export const Route = createFileRoute("/{-$locale}/")({
   head: () => ({
@@ -27,6 +28,8 @@ export const Route = createFileRoute("/{-$locale}/")({
           "The membership register of Ghana's seventeenth region, and a public intelligence layer covering Ghana's 16 regions.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: TOWNHALL.flyer },
+      { name: "twitter:image", content: TOWNHALL.flyer },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

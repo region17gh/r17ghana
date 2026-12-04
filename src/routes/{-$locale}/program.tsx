@@ -16,6 +16,10 @@ export const Route = createFileRoute("/{-$locale}/program")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      ...(round.slug === TOWNHALL.slug ? [
+        { property: "og:image", content: TOWNHALL.flyer },
+        { name: "twitter:image", content: TOWNHALL.flyer },
+      ] : []),
       { name: "twitter:card", content: "summary" },
     ] };
   },

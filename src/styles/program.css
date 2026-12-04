@@ -2,8 +2,14 @@
 .townhall-invitation { background: var(--navy-700); color: var(--text-on-inverse); }
 .townhall-invitation .townhall-link { color: var(--text-on-inverse); }
 .townhall-invitation .r17-eyebrow { color: var(--gold-400); }
-.townhall-masthead { max-width: var(--page-max); margin-inline: auto; margin-block-end: var(--space-10); }
-.townhall-logo { height: var(--space-10); width: auto; }
+.townhall-masthead { max-width: var(--page-max); margin-inline: auto; margin-block-end: var(--space-10); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.townhall-logo { height: auto; width: calc(var(--space-20) * 2); max-width: 100%; display: block; }
+.townhall-recordings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-32) * 3)), 1fr)); gap: var(--space-10); }
+.townhall-recording { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.townhall-recording > a { border-bottom-style: none; }
+.townhall-recording .program-links { margin-block-start: auto; }
+.townhall-context { max-width: var(--measure-prose); }
+.townhall-duration { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .program-page { width: 100%; max-width: var(--page-max); margin-inline: auto; padding-block: var(--space-10); padding-inline: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); }
 .program-page p { margin: 0; }
 .program-eyebrow { color: var(--gold-700); }
