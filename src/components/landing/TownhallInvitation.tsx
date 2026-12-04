@@ -28,7 +28,6 @@ export function TownhallInvitation() {
         <div className="program-links">
           {now < TOWNHALL.end && <Button href={TOWNHALL.rsvp} variant="gold" size="lg">RSVP on Luma ↗</Button>}
           <Link className="townhall-link" to={localePath(locale, "/program")}>See the program</Link>
-          {now < TOWNHALL.end && <a className="townhall-link" href={`${localePath(locale, "/ask")}?event=${TOWNHALL.slug}`}>Submit a question</a>}
         </div>
         <Link className="townhall-link" to={localePath(locale, "/events/roundtables/boston")}>Watch the Boston roundtable ↗</Link>
         <Link className="townhall-link" to={localePath(locale, "/events")}>All events</Link>

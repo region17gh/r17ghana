@@ -5,7 +5,6 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { PanBand } from "@/design-system/region-17-ghana-design-system-e3e62f";
 import { localePath, useI18n } from "@/i18n";
 import { getZoomJoin, type ZoomJoin } from "@/lib/zoom.functions";
-import { BostonQuestions } from "@/components/program/BostonQuestions";
 
 const ZoomRoom = lazy(() => import("@/components/live/ZoomRoom"));
 
@@ -13,9 +12,9 @@ export const Route = createFileRoute("/{-$locale}/live")({
   head: () => ({
     meta: [
       { title: "Watch online | Boston-Ghana Investment Roundtable | Region 17" },
-      { name: "description", content: "Watch the Boston-Ghana Investment Roundtable on 3 December 2026, submit questions for the speakers and view approved guest questions." },
+      { name: "description", content: "Watch the Boston-Ghana Investment Roundtable on 3 December 2026 from your browser." },
       { property: "og:title", content: "Watch the Boston-Ghana Investment Roundtable online" },
-      { property: "og:description", content: "Attend the Boston roundtable from your browser and submit questions for the speakers. No sign-up needed." },
+      { property: "og:description", content: "Attend the Boston roundtable from your browser. No sign-up needed." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -52,7 +51,6 @@ function LivePage() {
             </ClientOnly>
             <a href={join.appUrl} target="_blank" rel="noopener noreferrer">{t("virtual.appLink")}</a>
             </div>
-            <div className="live-questions"><BostonQuestions /></div>
           </div>
         ) : (
           <p role="status">{t("virtual.notReady")}</p>
