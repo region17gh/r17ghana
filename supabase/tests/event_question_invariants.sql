@@ -73,6 +73,12 @@ BEGIN
   END LOOP; passed:=passed+1;
   SELECT count(*) INTO total FROM public.public_event_questions WHERE id=q;
   IF total<>1 THEN RAISE EXCEPTION 'FAIL: anonymous approved board read'; END IF; passed:=passed+1;
+  PERFORM set_config('role','service_role',true);
+  general_q:=public.submit_event_question(gen_random_uuid(),receipt,'general',false,'Test','Guest','A private general question?','guest@example.test',false,false,true);
+  INSERT INTO public.public_event_questions(id,event_slug,question,display_name,state,support_count,created_at) VALUES(general_q,'general','Hidden?','Anonymous','approved',0,now());
+  PERFORM set_config('role','anon',true);
+  SELECT count(*) INTO total FROM public.public_event_questions WHERE id=general_q;
+  IF total<>0 THEN RAISE EXCEPTION 'FAIL: public board excludes general enquiries'; END IF; passed:=passed+1;
   IF has_function_privilege('anon','public.submit_event_question(uuid,text,text,boolean,text,text,text,text,boolean,boolean,boolean)','EXECUTE')
   OR has_function_privilege('anon','public.support_event_question(uuid,text)','EXECUTE')
   OR has_function_privilege('anon','public.withdraw_event_question_permission(uuid,text,text)','EXECUTE')
@@ -116,6 +122,7 @@ BEGIN
   BEGIN PERFORM public.support_event_question(q,voter);
   EXCEPTION WHEN invalid_parameter_value THEN blocked:=true; END;
   IF NOT blocked THEN RAISE EXCEPTION 'FAIL: withdrawn questions cannot receive support'; END IF; passed:=passed+1;
+  DELETE FROM public.public_event_questions WHERE id=general_q;
   general_q:=public.submit_event_question(gen_random_uuid(),receipt,'general',false,'Test','Guest','Please follow up?','guest@example.test',false,false,true);
   UPDATE public.event_questions SET state='approved' WHERE id=general_q;
   IF EXISTS(SELECT 1 FROM public.public_event_questions WHERE id=general_q)
@@ -137,7 +144,7 @@ BEGIN
  END;
  IF EXISTS(SELECT 1 FROM public.event_questions WHERE submission_key=k)
  THEN RAISE EXCEPTION 'FAIL: audit fixtures survived rollback'; END IF;
- IF passed<>29 THEN RAISE EXCEPTION 'FAIL: expected 29 checks, ran %',passed; END IF;
- RAISE NOTICE 'PASS: 29 event question privacy and workflow checks; all fixtures rolled back';
+ IF passed<>30 THEN RAISE EXCEPTION 'FAIL: expected 30 checks, ran %',passed; END IF;
+ RAISE NOTICE 'PASS: 30 event question privacy and workflow checks; all fixtures rolled back';
 END;
 $audit$;
