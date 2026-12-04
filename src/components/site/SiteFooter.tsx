@@ -26,6 +26,7 @@ export function SiteFooter() {
           <Link to={localePath(locale, "/events")}>{t("nav.events")}</Link>
           <Link to="/{-$locale}/calendar" params={{ locale: undefined }}>Calendar</Link>
           <Link to={localePath(locale, "/press")}>{t("nav.press")}</Link>
+          <Link to={localePath(locale, "/faq")}>Diaspora FAQ</Link>
           <Link to={localePath(locale, "/signin")}>{t("nav.signIn")}</Link>
         </nav>
         <p className="site-footer-fine">{ORG_LINE}</p>

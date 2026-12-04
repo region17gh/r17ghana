@@ -41,6 +41,7 @@ export function TownhallProgram({ past }: { past: boolean }) {
           <Link to={localePath(locale, "/events/roundtables/boston")}>Watch the Boston roundtable</Link>
           <Link to={localePath(locale, "/events")}>All events</Link>
           <Link to={localePath(locale, "/invest")}>Investment enquiries</Link>
+          <Link to={localePath(locale, "/faq")}>Diaspora FAQ</Link>
         </div>
       </section>
       <p className="r17-cite program-note">{t("legal.notAGovernmentDocument")}</p>

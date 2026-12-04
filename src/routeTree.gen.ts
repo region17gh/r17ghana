@@ -22,6 +22,7 @@ import { Route as AuthenticatedPublicationsRouteImport } from './routes/_authent
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125CalendarRouteImport } from './routes/{-$locale}/calendar'
 import { Route as Char123LocaleChar125DeclareRouteImport } from './routes/{-$locale}/declare'
+import { Route as Char123LocaleChar125FaqRouteImport } from './routes/{-$locale}/faq'
 import { Route as Char123LocaleChar125HomeRouteImport } from './routes/{-$locale}/home'
 import { Route as Char123LocaleChar125InvestRouteImport } from './routes/{-$locale}/invest'
 import { Route as Char123LocaleChar125LiveRouteImport } from './routes/{-$locale}/live'
@@ -121,6 +122,11 @@ const Char123LocaleChar125DeclareRoute =
     path: '/declare',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125FaqRoute = Char123LocaleChar125FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => Char123LocaleChar125RouteRoute,
+} as any)
 const Char123LocaleChar125HomeRoute =
   Char123LocaleChar125HomeRouteImport.update({
     id: '/home',
@@ -284,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/publications': typeof AuthenticatedPublicationsRoute
   '/{-$locale}/calendar': typeof Char123LocaleChar125CalendarRoute
   '/{-$locale}/declare': typeof Char123LocaleChar125DeclareRoute
+  '/{-$locale}/faq': typeof Char123LocaleChar125FaqRoute
   '/{-$locale}/home': typeof Char123LocaleChar125HomeRoute
   '/{-$locale}/invest': typeof Char123LocaleChar125InvestRoute
   '/{-$locale}/live': typeof Char123LocaleChar125LiveRoute
@@ -323,6 +330,7 @@ export interface FileRoutesByTo {
   '/publications': typeof AuthenticatedPublicationsRoute
   '/{-$locale}/calendar': typeof Char123LocaleChar125CalendarRoute
   '/{-$locale}/declare': typeof Char123LocaleChar125DeclareRoute
+  '/{-$locale}/faq': typeof Char123LocaleChar125FaqRoute
   '/{-$locale}/home': typeof Char123LocaleChar125HomeRoute
   '/{-$locale}/invest': typeof Char123LocaleChar125InvestRoute
   '/{-$locale}/live': typeof Char123LocaleChar125LiveRoute
@@ -363,6 +371,7 @@ export interface FileRoutesById {
   '/_authenticated/publications': typeof AuthenticatedPublicationsRoute
   '/{-$locale}/calendar': typeof Char123LocaleChar125CalendarRoute
   '/{-$locale}/declare': typeof Char123LocaleChar125DeclareRoute
+  '/{-$locale}/faq': typeof Char123LocaleChar125FaqRoute
   '/{-$locale}/home': typeof Char123LocaleChar125HomeRoute
   '/{-$locale}/invest': typeof Char123LocaleChar125InvestRoute
   '/{-$locale}/live': typeof Char123LocaleChar125LiveRoute
@@ -405,6 +414,7 @@ export interface FileRouteTypes {
     | '/publications'
     | '/{-$locale}/calendar'
     | '/{-$locale}/declare'
+    | '/{-$locale}/faq'
     | '/{-$locale}/home'
     | '/{-$locale}/invest'
     | '/{-$locale}/live'
@@ -444,6 +454,7 @@ export interface FileRouteTypes {
     | '/publications'
     | '/{-$locale}/calendar'
     | '/{-$locale}/declare'
+    | '/{-$locale}/faq'
     | '/{-$locale}/home'
     | '/{-$locale}/invest'
     | '/{-$locale}/live'
@@ -483,6 +494,7 @@ export interface FileRouteTypes {
     | '/_authenticated/publications'
     | '/{-$locale}/calendar'
     | '/{-$locale}/declare'
+    | '/{-$locale}/faq'
     | '/{-$locale}/home'
     | '/{-$locale}/invest'
     | '/{-$locale}/live'
@@ -617,6 +629,13 @@ declare module '@tanstack/react-router' {
       path: '/declare'
       fullPath: '/{-$locale}/declare'
       preLoaderRoute: typeof Char123LocaleChar125DeclareRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/faq': {
+      id: '/{-$locale}/faq'
+      path: '/faq'
+      fullPath: '/{-$locale}/faq'
+      preLoaderRoute: typeof Char123LocaleChar125FaqRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/home': {
@@ -831,6 +850,7 @@ const Char123LocaleChar125PressRouteWithChildren =
 interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125CalendarRoute: typeof Char123LocaleChar125CalendarRoute
   Char123LocaleChar125DeclareRoute: typeof Char123LocaleChar125DeclareRoute
+  Char123LocaleChar125FaqRoute: typeof Char123LocaleChar125FaqRoute
   Char123LocaleChar125HomeRoute: typeof Char123LocaleChar125HomeRoute
   Char123LocaleChar125InvestRoute: typeof Char123LocaleChar125InvestRoute
   Char123LocaleChar125LiveRoute: typeof Char123LocaleChar125LiveRoute
@@ -856,6 +876,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
   {
     Char123LocaleChar125CalendarRoute: Char123LocaleChar125CalendarRoute,
     Char123LocaleChar125DeclareRoute: Char123LocaleChar125DeclareRoute,
+    Char123LocaleChar125FaqRoute: Char123LocaleChar125FaqRoute,
     Char123LocaleChar125HomeRoute: Char123LocaleChar125HomeRoute,
     Char123LocaleChar125InvestRoute: Char123LocaleChar125InvestRoute,
     Char123LocaleChar125LiveRoute: Char123LocaleChar125LiveRoute,

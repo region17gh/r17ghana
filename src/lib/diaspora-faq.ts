@@ -1,0 +1,40 @@
+export interface FaqLink { label: string; href: string }
+export interface DiasporaQuestion {
+  question: string;
+  answer: string;
+  links?: FaqLink[];
+  source?: FaqLink;
+}
+export interface DiasporaTopic { id: string; title: string; intro: string; questions: DiasporaQuestion[] }
+
+const gipaSource = { label: "GIPA, official Act 1173 announcement (2026)", href: "https://gipc.gov.gh/wp-content/uploads/2026/07/PRESS-RELEASE-PRESIDENT-PASSES-GIPA-BILL-2026.pdf" };
+
+export const DIASPORA_TOPICS: DiasporaTopic[] = [
+  { id: "region-17", title: "Region 17 and belonging", intro: "A shared standing, not a nationality.", questions: [
+    { question: "What is Region 17?", answer: "Ghana’s December 2025 declaration names the global African diaspora its seventeenth region. Region 17 Ghana connects that idea to a permanent membership register and conversations between diaspora communities, businesses and institutions. It is a nonprofit, not a government body." },
+    { question: "Who belongs here?", answer: "Ghanaians abroad and at home, people of Ghanaian heritage, the wider African diaspora, continental Africans and allies all hold the same standing. You do not need a Ghanaian passport or Ghanaian ancestry to participate." },
+    { question: "Does membership give me citizenship or immigration rights?", answer: "Region 17 membership is a standing in a community. It is not a government document and confers no citizenship, residence, visa, or right of entry." },
+    { question: "Where should I ask about citizenship, Right of Abode or the Ghana Card?", answer: "Contact Ghana’s Diaspora Affairs Office or the Ministry of the Interior for the appropriate official referral. Region 17 does not assess eligibility, advise on applications or influence government decisions.", links: [{ label: "Ministry of the Interior services ↗", href: "https://mint.gov.gh/services" }] },
+  ] },
+  { id: "registration", title: "Registration and membership", intro: "Declare your connection. Verify your identity. Affirm the Compact.", questions: [
+    { question: "How do I register?", answer: "Start at Join Region 17, then follow the registration screens. Confirm your email with the code sent to you, enter your details and declare your connection, then read and affirm the Compact. Follow the verification instructions shown in your membership record. A reservation alone is not completed membership.", links: [{ label: "Join Region 17 →", href: "/join" }] },
+    { question: "Is membership free, and who can register?", answer: "Membership is free and permanent. Registration is open to adults aged 18 and over across every constituency. There is no paid membership tier on this site." },
+    { question: "Do I need proof of ancestry?", answer: "No. Your connection is self-declared. We verify identity, not belonging, and do not request documentary proof of ancestry." },
+    { question: "What is the Compact?", answer: "The Compact sets out the community commitments you affirm on its own registration screen. Membership requires a declared connection, verified identity and affirmation of the Compact. Affirmation is renewed annually; your member number stays permanent." },
+    { question: "How do I sign in again?", answer: "Use the member sign-in page with the email address you registered. Returning members sign in through a magic link sent to their inbox. If a link has expired, request a fresh one.", links: [{ label: "Member sign in →", href: "/signin" }] },
+  ] },
+  { id: "investment", title: "Investment rules and first steps", intro: "Understand the business before committing funds.", questions: [
+    { question: "Do I have to be Ghanaian to invest in Ghana?", answer: "No. Ghana permits foreign participation in eligible enterprises. Some activities are reserved for Ghanaians or Ghanaian-owned enterprises, and sector rules still apply. Ask GIPA and a qualified Ghanaian adviser to confirm the requirements for your ownership structure and activity.", source: { label: "GIPA Act 1173, sections 31 to 34 (2026)", href: "https://gipc.gov.gh/wp-content/uploads/2026/07/GIPA-ACT-2026.pdf" } },
+    { question: "Is it GIPC or GIPA now?", answer: "The current name is Ghana Investment Promotion Authority (GIPA). Act 1173, enacted in July 2026, replaced the Ghana Investment Promotion Centre Act. Older links and documents may still use GIPC.", source: gipaSource },
+    { question: "Is there a minimum investment amount?", answer: "The 2026 law removed blanket minimum foreign capital requirements for wholly foreign-owned enterprises and joint ventures, while retaining a threshold for trading enterprises. This does not remove business setup costs, licensing requirements or sector-specific obligations. Confirm the current trading threshold and how your business is classified directly with GIPA before committing funds.", source: gipaSource },
+    { question: "Does registering with Region 17 register my business?", answer: "No. Community membership and an investment enquiry are separate from company incorporation, tax registration, GIPA registration and any sector approvals. GIPA’s 2026 announcement also specifies annual renewal for enterprises registered with the Authority. Get professional advice for your business.", source: gipaSource },
+    { question: "Are tax incentives automatic?", answer: "No. Eligibility depends on the activity, location, applicable legislation and approvals. Have the Ghana Revenue Authority and a qualified tax adviser confirm the treatment in writing. Do not base a budget on an event slide or a general summary alone.", links: [{ label: "Ghana Revenue Authority ↗", href: "https://gra.gov.gh/" }] },
+    { question: "Does Region 17 sell investments or manage my money?", answer: "No. Region 17 does not hold funds, sell investments or guarantee financial returns. The investment enquiry form lets you describe your goals for team review and possible introductions. It is not a commitment to invest or an application for government approval.", links: [{ label: "Tell us your investment interests →", href: "/invest" }] },
+  ] },
+  { id: "building", title: "What the diaspora can build", intro: "Businesses, skills and institutions, not only remittances.", questions: [
+    { question: "What kinds of projects can I explore?", answer: "Consider agro-processing, manufacturing, digital services, renewable energy, logistics and professional services. Start with a real customer need, a credible local partner and a workable operating plan. These are areas to explore, not vetted project offers or promises of demand.", links: [{ label: "Explore investment interests →", href: "/invest" }] },
+    { question: "Can I contribute without investing money?", answer: "Yes. Expertise, research partnerships, mentoring, supplier relationships and knowledge exchange can support locally led work. Tell the team what you know and what you want to contribute. Participation is wider than capital, and membership does not require an investment." },
+    { question: "How should I assess a potential partner or project?", answer: "Check company records, ownership, permissions, land or lease documentation where relevant, references and financial assumptions with independent professionals. Agree responsibilities and dispute procedures in writing. A Region 17 introduction is not an endorsement or a substitute for due diligence." },
+    { question: "Where can I hear the conversation and meet others?", answer: "Watch the Ambassador’s remarks and GIPA presentation from the Boston roundtable, attend a community forum, or check the calendar for upcoming gatherings. Event participation does not guarantee a partnership, job, approval or financial return.", links: [{ label: "Boston recordings →", href: "/events/roundtables/boston" }, { label: "Diaspora Community Forum →", href: "/events/townhall" }, { label: "Upcoming events →", href: "/calendar" }] },
+  ] },
+];
