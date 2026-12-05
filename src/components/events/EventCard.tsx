@@ -6,6 +6,7 @@ import bostonFlyer from "@/assets/boston-ghana-investment-roundtable-flyer.jpg.a
 import { BOSTON_COVER } from "@/lib/boston-recap";
 import chicagoPhoto from "@/assets/events/chicago-photos/aa-group-photo-1600.jpg.asset.json";
 import { TOWNHALL } from "@/lib/townhall";
+import { TOWNHALL_COVER } from "@/lib/townhall-recap";
 
 export function EventCard({ event }: { event: EventEntry }) {
   const { locale } = useI18n();
@@ -14,7 +15,7 @@ export function EventCard({ event }: { event: EventEntry }) {
   return <Card elevation={1} padding="var(--space-0)">
     <article className="event-card-layout">
       <Link className="event-card-image-link" to={localePath(locale, event.href)} aria-label={`Open ${event.title}`}>
-        {townhall ? <img className="event-card-flyer" src={TOWNHALL.flyer} alt="Ghana Diaspora Community Town Hall event flyer" loading="lazy" /> : boston && event.upcoming
+        {townhall ? <img className="event-card-photo" src={TOWNHALL_COVER} alt="Ambassador Victor Emmanuel Smith speaking at Harvard Business School" loading="lazy" /> : boston && event.upcoming
           ? <img className="event-card-flyer" src={bostonFlyer.url} alt="Boston-Ghana Investment Roundtable event flyer" loading="lazy" />
           : <img className="event-card-photo" src={boston ? BOSTON_COVER : chicagoPhoto.url} alt={boston ? "Guests at the Boston roundtable" : "Guests at the Chicago roundtable"} loading="lazy" />}
       </Link>

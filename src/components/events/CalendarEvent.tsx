@@ -3,6 +3,7 @@ import { calendarDate } from "@/lib/event-calendar";
 import type { Round } from "@/lib/rounds";
 import bostonFlyer from "@/assets/boston-ghana-investment-roundtable-flyer.jpg.asset.json";
 import { TOWNHALL } from "@/lib/townhall";
+import { TOWNHALL_COVER } from "@/lib/townhall-recap";
 
 export function CalendarEvent({ event }: { event: Round }) {
   const date = calendarDate(event);
@@ -21,6 +22,6 @@ export function CalendarEvent({ event }: { event: Round }) {
       <Button href={event.rsvp} variant="gold" size="lg" aria-label={`RSVP for ${event.title} on Luma`}>RSVP on Luma ↗</Button>
     </div>
     {event.slug === "boston-2026" && <img className="calendar-flyer" src={bostonFlyer.url} alt="Boston-Ghana Investment Roundtable event flyer" loading="lazy" />}
-    {event.slug === TOWNHALL.slug && <img className="calendar-flyer" src={TOWNHALL.flyer} alt="Ghana Diaspora Community Town Hall event flyer" loading="lazy" />}
+    {event.slug === TOWNHALL.slug && <img className="calendar-flyer" src={TOWNHALL_COVER} alt="Ambassador Victor Emmanuel Smith speaking at Harvard Business School" loading="lazy" />}
   </article>;
 }

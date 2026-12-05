@@ -4,6 +4,8 @@ import { PanBand } from "@/design-system/region-17-ghana-design-system-e3e62f";
 import { usePressArticleFocus } from "@/hooks/usePressArticleFocus";
 import { localePath, useI18n } from "@/i18n";
 import { TOWNHALL } from "@/lib/townhall";
+import { PhotoGallery } from "@/components/events/PhotoGallery";
+import { TOWNHALL_FEATURED, TOWNHALL_PHOTOS } from "@/lib/townhall-recap";
 import { TownhallRoundtable } from "@/components/events/TownhallRoundtable";
 
 export function TownhallProgram({ past }: { past: boolean }) {
@@ -33,6 +35,7 @@ export function TownhallProgram({ past }: { past: boolean }) {
           <p>H.E. Victor Emmanuel Smith<br />Ambassador of Ghana to the United States</p>
         </div>
       </section>
+      <PhotoGallery list={TOWNHALL_PHOTOS} featuredIds={TOWNHALL_FEATURED} />
       <TownhallRoundtable />
       <section className="program-section">
         <h2 className="program-h2">Stay connected</h2>
