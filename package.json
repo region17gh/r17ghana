@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.25.5",
-    "@lovable.dev/ai-gateway": "^0.1.11",
-    "@lovable.dev/email-js": "0.5.0",
+    "@lovable.dev/ai-gateway": "0.3.7",
+    "@lovable.dev/email-js": "0.20.0",
     "@lovable.dev/mcp-js": "^0.28.0",
     "@lovable.dev/webhooks-js": "0.0.3",
     "@react-email/components": "^1.0.12",
