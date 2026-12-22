@@ -22,6 +22,6 @@ export function CalendarEvent({ event }: { event: Round }) {
       <Button href={event.rsvp} variant="gold" size="lg" aria-label={`RSVP for ${event.title} on Luma`}>RSVP on Luma ↗</Button>
     </div>
     {event.slug === "boston-2026" && <img className="calendar-flyer" src={BOSTON_COVER} alt="Guests at the Boston-Ghana Investment Roundtable" loading="lazy" />}
-    {event.slug === TOWNHALL.slug && <img className="calendar-flyer" src={TOWNHALL_COVER} alt="Guests at the Diaspora Community Forum, Harvard Business School" loading="lazy" />}
+    {event.slug === TOWNHALL.slug && <img className="calendar-flyer" src={TOWNHALL_COVER} alt="Ambassador Victor Emmanuel Smith speaking at Harvard Business School" loading="lazy" />}
   </article>;
 }

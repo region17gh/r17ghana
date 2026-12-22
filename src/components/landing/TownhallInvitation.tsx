@@ -16,7 +16,7 @@ export function TownhallInvitation() {
     </div>
     <div className="landing-event">
       <Link to={localePath(locale, "/events/townhall")} aria-label="Explore the Ghana Diaspora Community Town Hall">
-        <img className="landing-photo" src={TOWNHALL_COVER} width={1600} height={1200} alt="Guests listening at the Diaspora Community Forum, Harvard Business School" />
+        <img className="landing-photo" src={TOWNHALL_COVER} width={1600} height={1200} alt="Ambassador Victor Emmanuel Smith speaking at Harvard Business School" />
       </Link>
       <div className="landing-details">
         <p className="r17-eyebrow">{now >= TOWNHALL.end ? "Past event" : "Friday, December 4, 2026"}</p>

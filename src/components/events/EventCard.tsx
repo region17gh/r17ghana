@@ -14,7 +14,7 @@ export function EventCard({ event }: { event: EventEntry }) {
   return <Card elevation={1} padding="var(--space-0)">
     <article className="event-card-layout">
       <Link className="event-card-image-link" to={localePath(locale, event.href)} aria-label={`Open ${event.title}`}>
-        {townhall ? <img className="event-card-photo" src={TOWNHALL_COVER} alt="Guests at the Diaspora Community Forum, Harvard Business School" loading="lazy" />
+        {townhall ? <img className="event-card-photo" src={TOWNHALL_COVER} alt="Ambassador Victor Emmanuel Smith speaking at Harvard Business School" loading="lazy" />
           : <img className="event-card-photo" src={boston ? BOSTON_COVER : chicagoPhoto.url} alt={boston ? "Guests at the Boston roundtable" : "Guests at the Chicago roundtable"} loading="lazy" />}
       </Link>
       <div className="event-card-copy">

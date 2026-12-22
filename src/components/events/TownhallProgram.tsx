@@ -22,7 +22,7 @@ export function TownhallProgram({ past }: { past: boolean }) {
       <p className="program-note">Doors open at 6:30 pm Eastern. Program starts at 7:00 pm.</p>
       {!past && <div className="program-links"><Button href={TOWNHALL.rsvp} variant="gold" size="lg">RSVP on Luma ↗</Button></div>}
       <section className="program-section program-speakers" aria-label="About the event">
-        <img className="landing-photo" src={TOWNHALL_COVER} width={1600} height={1200} alt="Guests listening at the Diaspora Community Forum, Harvard Business School" />
+        <img className="landing-photo" src={TOWNHALL_COVER} width={1600} height={1200} alt="Ambassador Victor Emmanuel Smith speaking at Harvard Business School" />
         <div className="program-bio">
           <h2 className="program-h2">About the town hall</h2>
           {TOWNHALL.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
