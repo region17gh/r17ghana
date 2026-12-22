@@ -77,7 +77,7 @@ export interface GenderOption {
  * The list is the enum and nothing else. `self_described` has no free-text
  * partner, and no control anywhere offers one. A category can be counted and
  * small-cell suppressed; a free-text account of a member's identity is unique
- * by definition, so it can be neither, and it would sit in an Embassy-affiliated
+ * by definition, so it can be neither, and it would sit in a
  * register under a bill awaiting assent. This is a settled decision, not a gap:
  * adding a text column reverses it.
  *

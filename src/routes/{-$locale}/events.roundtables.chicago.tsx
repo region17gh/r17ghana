@@ -52,7 +52,7 @@ function ProgramPage() {
         </nav>
         <PhotoGallery list={RECAP_PHOTOS} />
         <MoreVideos list={TESTIMONIALS} heading="What guests said" id="testimonials" />
-        <RunOfShow list={RUN_OF_SHOW} />
+        <RunOfShow list={RUN_OF_SHOW} pdfUrl="/downloads/run-of-show.pdf" />
         <Speakers list={SPEAKERS} />
         <MainVideo video={MAIN_VIDEO} />
         <MoreVideos list={[RECAP_CLIP, ...MORE_VIDEOS]} />

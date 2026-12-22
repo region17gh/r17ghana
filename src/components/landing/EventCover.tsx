@@ -1,9 +1,9 @@
-import flyer from "@/assets/boston-ghana-investment-roundtable-flyer.jpg.asset.json";
+import { BOSTON_COVER } from "@/lib/boston-recap";
 import { useT } from "@/i18n";
 import { FEATURED_EVENT } from "@/lib/event";
 import { Reveal } from "@/components/charter/Reveal";
 
-/** Left column: the approved event flyer and the presenting partners. */
+/** Left column: an event photograph and the presenting partners. */
 export function EventCover() {
   const t = useT();
   return (
@@ -14,10 +14,10 @@ export function EventCover() {
             comes from img.landing-photo in landing.css (width 100%, height auto). */}
         <img
           className="landing-photo"
-          src={flyer.url}
+          src={BOSTON_COVER}
           alt={t("landing.flyerAlt")}
-          width={1920}
-          height={1920}
+          width={1600}
+          height={1200}
         />
       </Reveal>
       <Reveal className="landing-reveal landing-partners">

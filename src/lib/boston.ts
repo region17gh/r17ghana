@@ -12,14 +12,13 @@ export const BOSTON = {
   rsvp: "https://luma.com/go9fl4ya",
   contact: "info@r17gh.com",
   partners: [
-    "Embassy of Ghana to the United States",
     "Greater Boston Chamber of Commerce",
     "Massachusetts Business Roundtable",
     "Massachusetts Office of International Trade & Investment",
     "Ghana Association of Greater Boston",
   ],
   about: [
-    "The Embassy of Ghana in the U.S., in partnership with the Greater Boston Chamber of Commerce, Massachusetts Business Roundtable, Massachusetts Office of International Trade & Investment and the Ghana Association of Greater Boston, is convening a business roundtable to drive bilateral economic relations between Ghana and Massachusetts.",
+    "A business roundtable with the Greater Boston Chamber of Commerce, Massachusetts Business Roundtable, Massachusetts Office of International Trade & Investment and the Ghana Association of Greater Boston, held to drive bilateral economic relations between Ghana and Massachusetts.",
     "The room brings together the African diaspora and U.S. corporations, investors, universities, research institutions and strategic partners ready to explore Ghanaian expansion and opportunities across agribusiness, technology, healthcare, energy, manufacturing, financial services, tourism, arts, education and more.",
     "Come with the programs and collaborations you want to move, and leave with practical pathways to investment and institutional partnership.",
   ],

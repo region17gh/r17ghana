@@ -13,7 +13,7 @@ export interface Option<V extends string = string> {
 }
 
 export const ORG_LINE =
-  "R17GH is a US 501(c)(3) nonprofit working in partnership with the Embassy of Ghana to the United States. It is not a government body.";
+  "R17GH is an independent US 501(c)(3) nonprofit. It is not a government body.";
 
 export const STATS = [
   { value: "5.0", unit: "%", label: "Inflation, August 2026", year: 2026, source: "Bank of Ghana", signal: "Costs can be planned in cedis again." },
@@ -133,6 +133,6 @@ export const FAQ = [
   { q: "Do I need to be Ghanaian to invest?", a: "No. R17GH works with the whole African diaspora and its allies. Some rules differ by nationality and business type, and we'll walk you through the ones that apply to you." },
   { q: "Is there a minimum amount?", a: "Not for most businesses under the 2026 law. Trading businesses are the main exception. Tell us your plans and we'll be specific." },
   { q: "Does R17GH take or manage my money?", a: "No. R17GH never holds funds and does not sell investments. We connect you with the people, projects and institutions that do." },
-  { q: "Is R17GH a government agency?", a: "No. R17GH is a US 501(c)(3) nonprofit working in partnership with the Embassy of Ghana to the United States. We have no say over any government decision or approval." },
+  { q: "Is R17GH a government agency?", a: "No. R17GH is an independent US 501(c)(3) nonprofit. We have no say over any government decision or approval." },
   { q: "What happens after I submit?", a: "A member of the R17GH team reviews your details and replies personally, usually within three business days." },
 ];

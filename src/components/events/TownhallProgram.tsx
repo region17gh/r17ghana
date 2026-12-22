@@ -5,7 +5,7 @@ import { usePressArticleFocus } from "@/hooks/usePressArticleFocus";
 import { localePath, useI18n } from "@/i18n";
 import { TOWNHALL } from "@/lib/townhall";
 import { PhotoGallery } from "@/components/events/PhotoGallery";
-import { TOWNHALL_FEATURED, TOWNHALL_PHOTOS } from "@/lib/townhall-recap";
+import { TOWNHALL_COVER, TOWNHALL_FEATURED, TOWNHALL_PHOTOS } from "@/lib/townhall-recap";
 import { TownhallRoundtable } from "@/components/events/TownhallRoundtable";
 
 export function TownhallProgram({ past }: { past: boolean }) {
@@ -21,10 +21,8 @@ export function TownhallProgram({ past }: { past: boolean }) {
       <address className="program-meta">{TOWNHALL.venue.join(", ")}</address>
       <p className="program-note">Doors open at 6:30 pm Eastern. Program starts at 7:00 pm.</p>
       {!past && <div className="program-links"><Button href={TOWNHALL.rsvp} variant="gold" size="lg">RSVP on Luma ↗</Button></div>}
-      <section className="program-section program-speakers" aria-label="Event flyer and description">
-        <a href={TOWNHALL.flyer} target="_blank" rel="noopener noreferrer" aria-label="Open the town hall flyer">
-          <img className="landing-photo" src={TOWNHALL.flyer} width={706} height={882} alt="Town hall flyer featuring H.E. Victor Emmanuel Smith, December 4 at Harvard Business School" />
-        </a>
+      <section className="program-section program-speakers" aria-label="About the event">
+        <img className="landing-photo" src={TOWNHALL_COVER} width={1600} height={1200} alt="Ambassador Victor Emmanuel Smith speaking at Harvard Business School" />
         <div className="program-bio">
           <h2 className="program-h2">About the town hall</h2>
           {TOWNHALL.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

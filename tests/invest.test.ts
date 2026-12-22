@@ -27,8 +27,9 @@ describe("invest form options match the database", () => {
 });
 
 describe("invest wording", () => {
-  test("partnership, not initiative, and never a government body", () => {
-    expect(ORG_LINE).toContain("in partnership with the Embassy of Ghana");
+  test("independent, never tied to the Embassy, and never a government body", () => {
+    expect(ORG_LINE).toContain("independent");
+    expect(ORG_LINE).not.toContain("Embassy");
     expect(ORG_LINE).not.toContain("initiative");
     expect(ORG_LINE).toContain("not a government body");
   });

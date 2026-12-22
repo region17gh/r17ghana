@@ -11,7 +11,7 @@ describe("Boston owner-supplied run of show", () => {
     ["10:20", "10:25", "Ghana investment video", "Play video"],
     ["10:25", "10:50", "Ambassador’s remarks", "H.E. Victor Emmanuel Smith, Ambassador of Ghana to the United States"],
     ["10:50", "11:00", "GIPA presentation", "GIPA team"],
-    ["11:00", "11:20", "Moderated Q&A", "Embassy Staff"],
+    ["11:00", "11:20", "Moderated Q&A", "Questions from the room"],
     ["11:20", "11:25", "Closing remarks and vote of thanks", "Seidu Sumani, President, Ghana Association of Greater Boston"],
     ["11:25", "12:00", "Networking", "Introductions and follow-up conversations"],
   ];

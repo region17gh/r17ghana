@@ -1,6 +1,4 @@
-import flyer from "@/assets/diaspora-community-townhall.png.asset.json";
-
-/** Flyer supplies the venue and doors time; Luma confirms the Eastern start/end. */
+/** The event flyer supplied the venue and doors time; Luma confirms the Eastern start/end. */
 export const TOWNHALL = {
   slug: "townhall-2026",
   title: "Ghana Diaspora Community Town Hall",
@@ -20,6 +18,5 @@ export const TOWNHALL = {
     "The room is deliberately mixed: Ghanaians abroad and at home, other African communities in New England, students, and allies with no African link, all with the same standing. The conversation runs from business and institutions to how a diaspora organizes itself.",
   ],
   speakerIds: ["victor-smith"],
-  flyer: flyer.url,
   href: "/events/townhall",
 } as const;

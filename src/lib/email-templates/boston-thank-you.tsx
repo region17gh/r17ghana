@@ -22,7 +22,7 @@ function BostonThankYou() {
       <Heading>Region 17 Ghana</Heading>
       <Img src="https://r17gh.com/__l5e/assets-v1/cdec0dd3-a439-45f4-99fc-ecab43181e91/boston-15-640.jpg" width="360" height="480" alt="H.E. Ambassador Victor Emmanuel Smith in conversation with a guest at the Boston-Ghana Investment Roundtable" style={{ maxWidth: "100%", height: "auto" }} />
       <Text>Thank you for joining the Boston-Ghana Investment Roundtable on 3 December, whether you were in the room or watching online.</Text>
-      <Text>We were honoured to host the morning with the Embassy of Ghana in the U.S., the Greater Boston Chamber of Commerce, MBR, the Massachusetts Office of International Trade and Investment, and the Ghana Association of Greater Boston. Thank you also to H.E. Ambassador Victor Emmanuel Smith and the Ghana Investment Promotion Authority (GIPA) for sharing their time and insight.</Text>
+      <Text>We were honoured to host the morning with the Greater Boston Chamber of Commerce, MBR, the Massachusetts Office of International Trade and Investment, and the Ghana Association of Greater Boston. Thank you also to H.E. Ambassador Victor Emmanuel Smith and the Ghana Investment Promotion Authority (GIPA) for sharing their time and insight.</Text>
       <Text>Ready to take the next step? Visit r17gh.com/invest to register your interest in investing in Ghana and send your questions to the relevant Ghanaian departments. We will route each one to the right team.</Text>
       <Button href="https://r17gh.com/invest" style={s.button}>Register your interest to invest in Ghana</Button>
       <Heading as="h2">What we heard</Heading>
@@ -32,10 +32,10 @@ function BostonThankYou() {
       <Text><Link href="https://r17gh.com/events/roundtables/boston">Watch H.E. Ambassador Victor Emmanuel Smith on Region 17 and Ghana's economic transformation</Link></Text>
       <Heading as="h2">Stay engaged with us</Heading>
       {LINKS.map(([label, href]) => <Text key={href}>{label}<br /><Link href={href}>{href}</Link></Text>)}
-      <Text>To connect with the Embassy about next steps, reach out to Rosca or the Ghana Association of Greater Boston.</Text>
+      <Text>To talk about next steps, reach out to Rosca or the Ghana Association of Greater Boston.</Text>
       <Text>Thank you again for being part of this.</Text>
       <Text>With thanks,<br />The Region 17 Ghana team</Text>
-      <Text>Region 17 Ghana is a US 501(c)(3) nonprofit and an initiative of the Embassy of Ghana to the United States.</Text>
+      <Text>R17GH is an independent US 501(c)(3) nonprofit. It is not a government body.</Text>
     </Container></Body></Html>;
 }
 export const template = {

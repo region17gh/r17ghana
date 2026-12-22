@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { useEventClock } from "@/hooks/useEventClock";
 import { localePath, useI18n } from "@/i18n";
 import { TOWNHALL } from "@/lib/townhall";
+import { TOWNHALL_COVER } from "@/lib/townhall-recap";
 import logo from "@/assets/region17-logo-white-gold.png.asset.json";
 
 export function TownhallInvitation() {
@@ -15,7 +16,7 @@ export function TownhallInvitation() {
     </div>
     <div className="landing-event">
       <Link to={localePath(locale, "/events/townhall")} aria-label="Explore the Ghana Diaspora Community Town Hall">
-        <img className="landing-photo" src={TOWNHALL.flyer} width={706} height={882} alt="Ghana Diaspora Community Town Hall flyer with Ambassador Victor Emmanuel Smith" />
+        <img className="landing-photo" src={TOWNHALL_COVER} width={1600} height={1200} alt="Ambassador Victor Emmanuel Smith speaking at Harvard Business School" />
       </Link>
       <div className="landing-details">
         <p className="r17-eyebrow">{now >= TOWNHALL.end ? "Past event" : "Friday, December 4, 2026"}</p>

@@ -400,7 +400,7 @@
       "actionButton": "Add your Ask and your Offer",
       "actionFallback": "If the link does not open, paste this into your browser:",
       "footerWhy": "You are receiving this because you joined Region 17 and confirmed your email address.",
-      "footerOrg": "Region 17 is a US 501(c)(3) nonprofit and an initiative of the Embassy of Ghana to the United States."
+      "footerOrg": "R17GH is an independent US 501(c)(3) nonprofit. It is not a government body."
     }
   },
   "errors": {
@@ -709,7 +709,7 @@
   "landing": {
     "eventEyebrow": "UPCOMING EVENT",
     "eventTitle": "Join us at the Boston-Ghana Investment Roundtable",
-    "eventLede": "The Embassy of Ghana in the U.S., in partnership with the Greater Boston Chamber of Commerce, Massachusetts Business Roundtable, Massachusetts Office of International Trade & Investment and the Ghana Association of Greater Boston, is convening a business roundtable to drive bilateral economic relations between Ghana and Massachusetts.",
+    "eventLede": "A business roundtable with the Greater Boston Chamber of Commerce, Massachusetts Business Roundtable, Massachusetts Office of International Trade & Investment and the Ghana Association of Greater Boston, held to drive bilateral economic relations between Ghana and Massachusetts.",
     "eventWhen": "Thursday, 3 December 2026, 9:30 AM to 12:00 PM EST",
     "eventWhere": "265 Franklin Street, Suite 1701, Boston, MA 02110",
     "rsvp": "RSVP on Luma",
@@ -729,7 +729,7 @@
     "registrationHead": "Registration",
     "registrationBody": "RSVP only. Register on Luma to confirm your seat.",
     "aboutHead": "About the event",
-    "flyerAlt": "Boston-Ghana Investment Roundtable flyer: Strengthening Ghana-Massachusetts Economic Partnerships. Featuring H.E. Victor Emmanuel Smith, Ambassador of Ghana to the United States. Thursday 3 December 2026, 9:30 AM to 12:00 PM, 265 Franklin Street, Suite 1701, Boston. RSVP only. Presented by the Embassy of Ghana, Greater Boston Chamber of Commerce, Massachusetts Business Roundtable, Massachusetts Office of International Trade & Investment and the Ghana Association of Greater Boston.",
+    "flyerAlt": "Guests at the Boston-Ghana Investment Roundtable, 3 December 2026.",
     "joinPrompt": "Not a member yet? Membership is free.",
     "joinLink": "Join Region 17",
     "investEyebrow": "INVESTMENT",
