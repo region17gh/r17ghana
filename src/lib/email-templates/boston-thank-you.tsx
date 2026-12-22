@@ -35,7 +35,7 @@ function BostonThankYou() {
       <Text>To connect with the Embassy about next steps, reach out to Rosca or the Ghana Association of Greater Boston.</Text>
       <Text>Thank you again for being part of this.</Text>
       <Text>With thanks,<br />The Region 17 Ghana team</Text>
-      <Text>Region 17 Ghana is a US 501(c)(3) nonprofit and an initiative of the Embassy of Ghana to the United States.</Text>
+      <Text>R17GH is an independent US 501(c)(3) nonprofit. It is not a government body.</Text>
     </Container></Body></Html>;
 }
 export const template = {
