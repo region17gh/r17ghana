@@ -32,8 +32,7 @@ After any change touching member tables, policies, or triggers, run
 
 **Never publish or deploy on your own initiative.** Never run destructive
 database operations without stating the plan and waiting. Publishing has
-already happened once unprompted and replaced the live institutional site of an
-entity operating under a presidential mandate.
+already happened once unprompted and replaced the live institutional site.
 
 Region 17 is a US 501(c)(3) nonprofit, not a government body. Membership
 confers no citizenship, residence, visa, or right of entry. The disclaimer

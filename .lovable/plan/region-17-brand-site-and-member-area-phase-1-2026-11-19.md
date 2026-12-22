@@ -33,7 +33,7 @@ Points to settle before any of it goes live:
 6. Footer with the disclaimer
 The join story moves to `/join`, where it already lives. The Zoom band and event banner only show around a live event.
 
-**About page `/about`**: vision, mission, the 17th Region story, GHANA pillars, values, what we are and are not (without the fund line), the declaration, our standing (nonprofit, initiative of the Embassy, not a government body), the four constituencies as equals, team (Maabena Webb, Rosca Sasu), partners from Chicago.
+**About page `/about`**: vision, mission, the 17th Region story, GHANA pillars, values, what we are and are not (without the fund line), the declaration, our standing (an independent organization, not a government body), the four constituencies as equals, team (Maabena Webb, Rosca Sasu), partners from Chicago.
 
 All copy is drafted from what's already on the site and marked for your review before you publish. Nothing about citizenship, visas or promised outcomes.
 
