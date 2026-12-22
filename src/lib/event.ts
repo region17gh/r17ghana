@@ -4,7 +4,6 @@ export type EventPartner = { name: string; url?: string };
 
 /** Hosts first, then partners, in the order the flyer presents them. */
 const partners: EventPartner[] = [
-  { name: "Embassy of Ghana to the United States", url: "https://washington.mfa.gov.gh/?lang=en" },
   { name: "Greater Boston Chamber of Commerce", url: "https://www.bostonchamber.com" },
   { name: "Massachusetts Business Roundtable", url: "https://www.maroundtable.com" },
   { name: "Massachusetts Office of International Trade & Investment", url: "https://www.mass.gov/orgs/massachusetts-office-of-international-trade-and-investment" },

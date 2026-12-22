@@ -1,6 +1,4 @@
 import type { Segment } from "@/lib/program";
-import pdf from "@/assets/program/boston-run-of-show.pdf.asset.json";
-import word from "@/assets/program/boston-run-of-show.docx.asset.json";
 
 /** Owner-supplied updated run of show, December 3, 2026. Eastern is UTC-5. */
 const segment = (start: string, end: string, title: string, lead: string): Segment => ({
@@ -19,12 +17,11 @@ export const BOSTON_RUN_OF_SHOW: Segment[] = [
   segment("10:20", "10:25", "Ghana investment video", "Play video"),
   segment("10:25", "10:50", "Ambassador’s remarks", "H.E. Victor Emmanuel Smith, Ambassador of Ghana to the United States"),
   segment("10:50", "11:00", "GIPA presentation", "GIPA team"),
-  segment("11:00", "11:20", "Moderated Q&A", "Embassy Staff"),
+  segment("11:00", "11:20", "Moderated Q&A", "Questions from the room"),
   segment("11:20", "11:25", "Closing remarks and vote of thanks", "Seidu Sumani, President, Ghana Association of Greater Boston"),
   segment("11:25", "12:00", "Networking", "Introductions and follow-up conversations"),
 ];
 
-export const BOSTON_PROGRAM_DOWNLOADS = { pdf: pdf.url, word: word.url };
 export const BOSTON_PROGRAM_ZONES = [
   { zone: "America/New_York", label: "ET (Boston)" },
   { zone: "America/Los_Angeles", label: "PST" },

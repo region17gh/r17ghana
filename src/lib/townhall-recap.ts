@@ -22,4 +22,4 @@ export const TOWNHALL_PHOTOS: RecapPhoto[] = Object.keys(small).sort().map((k) =
 });
 
 /** Main photo for the town hall in Events and the calendar. */
-export const TOWNHALL_COVER = TOWNHALL_PHOTOS.find((p) => p.id === "townhall-09")!.full;
+export const TOWNHALL_COVER = TOWNHALL_PHOTOS.find((p) => p.id === "townhall-08")!.full;

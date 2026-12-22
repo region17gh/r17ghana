@@ -4,6 +4,7 @@ import { useEventClock } from "@/hooks/useEventClock";
 import { currentRound } from "@/lib/rounds";
 import { TownhallProgram } from "@/components/events/TownhallProgram";
 import { TOWNHALL } from "@/lib/townhall";
+import { TOWNHALL_COVER } from "@/lib/townhall-recap";
 
 export const Route = createFileRoute("/{-$locale}/program")({
   head: () => {
@@ -17,8 +18,8 @@ export const Route = createFileRoute("/{-$locale}/program")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       ...(round.slug === TOWNHALL.slug ? [
-        { property: "og:image", content: TOWNHALL.flyer },
-        { name: "twitter:image", content: TOWNHALL.flyer },
+        { property: "og:image", content: TOWNHALL_COVER },
+        { name: "twitter:image", content: TOWNHALL_COVER },
       ] : []),
       { name: "twitter:card", content: "summary" },
     ] };

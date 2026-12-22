@@ -20,13 +20,6 @@ export interface PressArticle {
 /** Original editorial summaries, not reproductions of publishers' articles. */
 export const PRESS_ARTICLES: PressArticle[] = [
   {
-    slug: "washington-diplomatic-times-launch", title: "Ghana's Embassy in Washington launches Region 17 to court diaspora investment",
-    headline: "Diplomatic Times covers the Washington launch", publisher: "Diplomatic Times Online", date: "2026-08-03", category: "Media coverage",
-    url: "https://www.diplomatictimesonline.com/ghanas-embassy-in-washington-launches-region-17-to-court-diaspora-investment/",
-    summary: "Diplomatic Times reports on the July 30 launch and its focus on diaspora expertise, investment and national development.",
-    paragraphs: ["Richmond Fordjour Ampofo reports on the launch of Region 17 in Washington, D.C., and the role of diaspora professionals, entrepreneurs and development partners.", "The article discusses remittances and structured participation in Ghana's development. Its economic figures remain attributed to the publisher and are not independently verified here or presented as an investment offer."],
-  },
-  {
     slug: "washington-official-launch-recap", title: "Washington, D.C. launch: official video recap",
     headline: "A look back at the Washington launch", publisher: "Region 17 Ghana", date: "2026-08-07", category: "Announcements", format: "video",
     url: "https://www.instagram.com/reel/Dbwdc3RNZho/",
@@ -39,7 +32,7 @@ export const PRESS_ARTICLES: PressArticle[] = [
     headline: "Chicago roundtable: the event record", publisher: "Region 17 Ghana", date: "2026-11-12", category: "Announcements", format: "event",
     url: "https://r17gh.com/events/roundtables/chicago",
     summary: "The Chicago roundtable's videos, speaker biographies, guest testimonials and photographs are preserved in the event archive.",
-    paragraphs: ["Region 17's November 12 roundtable at mHUB Chicago brought diaspora guests and business participants together with the Embassy of Ghana in the United States.", "The event archive preserves the published run of show, speaker biographies, recordings and guest testimonials. These materials document the discussions without promising investment, employment or immigration outcomes."],
+    paragraphs: ["Region 17's November 12 roundtable at mHUB Chicago brought diaspora guests and business participants together.", "The event archive preserves the published run of show, speaker biographies, recordings and guest testimonials. These materials document the discussions without promising investment, employment or immigration outcomes."],
   },
   {
     slug: "chicago-diaspora-ownership", title: "A Seat at the Table: Region 17 Challenges Diaspora Ghanaians to Transform $7.8 Billion in Remittances into Ownership of Ghana's Future",
