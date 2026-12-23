@@ -62,7 +62,7 @@ export const STEPS = [
   { title: "Tell us your goals", body: "Two minutes: what, where, and at what scale." },
   { title: "We map the fit", body: "Region, sector, incentives and rules." },
   { title: "We make the introductions", body: "Projects, regional offices, advisers and partners." },
-  { title: "We help you land", body: "Delegations to Ghana and business setup." },
+  { title: "We help you land", body: "Delegations to Ghana, and Business Launchpad to help you set up your company." },
 ];
 
 export type SectorValue =
@@ -123,7 +123,7 @@ export const SUPPORT: Option[] = [
   { value: "information", label: "Market and regulatory information" },
   { value: "introductions", label: "Introductions to projects or partners" },
   { value: "delegation", label: "A visit or delegation to Ghana" },
-  { value: "setup", label: "Business setup and registration" },
+  { value: "setup", label: "Business Launchpad: company setup and registration" },
   { value: "project_review", label: "A review of my project" },
 ];
 

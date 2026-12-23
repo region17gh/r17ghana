@@ -27,7 +27,7 @@ Points to settle before any of it goes live:
 **Homepage `/`**, short and editorial, in the existing no-boxes style:
 1. Opening: what Region 17 is in one line, with two actions: Join (free) and Sign in
 2. Why now: the 17th region declaration, cited
-3. What we do: the five PERKS categories, each with its first offering (Diaspora Delegations, Region 17 Summit 2027, Ground Truth, SME Knowledge Exchange, Business setup). One line each, linking to its own page (placeholder pages for now say "coming soon" and offer a way to register interest. No prices)
+3. What we do: the five PERKS categories, each with its first offering (Diaspora Delegations, Region 17 Summit 2027, Ground Truth, SME Knowledge Exchange, Business Launchpad). One line each, linking to its own page (placeholder pages for now say "coming soon" and offer a way to register interest. No prices)
 4. From Chicago: the main roundtable video and a link to the thank-you page
 5. Partner with us: four doors (companies and investors, institutions and NGOs, members offering skills, Ghana agencies). Each opens the existing /invest form or a "tell us" note until the full partner intake ships in a later phase
 6. Footer with the disclaimer
