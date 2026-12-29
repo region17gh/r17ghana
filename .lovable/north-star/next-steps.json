@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "run_id": "01a2c2cb-11ac-7ed8-a773-6ea4de05c5d2",
+  "refreshed_at": "2026-12-29T17:16:48.632649824Z",
+  "nudged_at": "2026-12-29T16:42:22.483Z",
+  "title": "Next steps to Region 17 membership",
+  "period": "22 to 29 December 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 93
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "join-button-first-screen",
+      "lane": "drop-off",
+      "title": "Put Add my name on the joining page's first screen",
+      "status": "open",
+      "why": "39 of 71 visits to the joining page leave without opening the form; 10 of them within 10 seconds.",
+      "problem": "Most visitors leave the joining page without starting to join",
+      "cause": "The likely cause is that the page opens with a long story to scroll, and the main Add my name button waits at the very end.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "People issued their Region 17 member credential each month",
+        "window_days": 14
+      },
+      "cta": "Move Add my name up",
+      "change": "Add a large Add my name button with \"Three minutes to be counted\" under the opening lines.",
+      "message": "Put a large \"Add my name\" button, with the \"Free for family. Always. Three minutes to be counted.\" line, on the first screen of the joining page, so visitors can start without scrolling the whole story. 39 of 71 visits to the joining page in the last 7 days left without opening the form. Step join-button-first-screen in .lovable/north-star/next-steps.json.",
+      "journey_step": "Arrived at the joining page",
+      "context": "Visits 22-29 Dec 2026, none automated: 71 visits opened / or /join (/ forwards to /join), 32 opened /join/register. Of the 38 page views on /join in visits that never opened the form, the median engaged time was about 37 seconds and 10 were under 10 seconds. Clicks on /join: the masthead \"Add my name\" link in 11 visits, the skip link in 11, the closing \"Add my name\" button in 2. Page: src/routes/{-$locale}/join/index.tsx. Keep the locked editorial look (no card borders, type-led) and the solid navy header from the project's memory."
+    },
+    {
+      "id": "fix-address-check",
+      "lane": "drop-off",
+      "title": "Fix the address check on the last joining screen",
+      "status": "open",
+      "why": "The address check broke in all 14 visits that reached the last joining screen.",
+      "problem": "New members choose an address without knowing if it is free",
+      "cause": "On the last screen the address check never finishes and says \"Checking whether that address is free.\" for good, so a taken address only shows up later.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "People issued their Region 17 member credential each month",
+        "window_days": 14
+      },
+      "cta": "Fix the address check",
+      "change": "Make the address check answer on the last screen, so members see free, taken or other choices.",
+      "message": "Fix the address check on the last joining screen: it never finishes and keeps saying \"Checking whether that address is free.\", and it broke in all 14 visits that reached that screen in the last 7 days. Step fix-address-check in .lovable/north-star/next-steps.json.",
+      "journey_step": "Reached the last form screen",
+      "context": "Code cause: handleRpc in src/lib/member/membership.ts takes supabase.rpc off the client before calling it, so it runs with no client bound and throws; isHandleAvailable and fetchHandleSuggestions both go through it. useHandleAvailability in src/components/join/useHandleAvailability.ts then leaves checking on, so StepCompact shows the checking line forever and never offers other addresses. Binding the call to the client should fix it. Of the 14 visits, 8 went on to /verify and 7 to /home."
+    },
+    {
+      "id": "retry-saves-only-missing",
+      "lane": "polish",
+      "title": "Make Retry on the member number screen save only what is missing",
+      "status": "open",
+      "problem": "New members can see a false warning after they get their number",
+      "cause": "When some membership details don't save, Retry saves them all again, so details already saved can show as failed.",
+      "kind": "change",
+      "source": "dreaming",
+      "cta": "Fix Retry",
+      "change": "Make Retry save only the details still missing, so members see the warning clear.",
+      "message": "Make Retry on the member number screen save only the membership details that are still missing, without asking the member to confirm anything again. Today it saves them all again and can show details that already saved as failed. Step retry-saves-only-missing in .lovable/north-star/next-steps.json.",
+      "journey_step": "Reached the last form screen",
+      "context": "Fragile code recorded by Lovable's code review: id BK5RKZCJZOCEAQKT; files src/components/join/Issued.tsx, src/lib/join/registration.ts, src/routes/{-$locale}/join/register.tsx; fix: have the issued screen retry only unresolved steps and have the writer check whether an uncertain insert already landed before repeating it. retryRecords in register.tsx calls writeMembershipRecords for every record, though issued.incomplete already lists the ones that failed."
+    },
+    {
+      "id": "diaspora-associations-share-link",
+      "lane": "reach",
+      "title": "Ask Ghanaian diaspora associations to share the joining page",
+      "status": "open",
+      "why": "87 of 93 visits in the last 7 days came with no referring site.",
+      "problem": "Few of the diaspora hear about joining before the Charter closes",
+      "cause": "Nearly all visitors arrive by a link shared by hand, and the Charter window closes on 31 January.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "People issued their Region 17 member credential each month",
+        "window_days": 30
+      },
+      "cta": "Find associations to ask",
+      "change": "Find diaspora associations in Boston, Chicago and London to share Add my name with their members.",
+      "message": "Find Ghanaian diaspora associations and hometown groups I could ask to share the joining page with their members before the Charter closes on 31 January, and draft a short note I can send them. 87 of 93 visits in the last 7 days came with no referring site. Step diaspora-associations-share-link in .lovable/north-star/next-steps.json.",
+      "context": "Sources 22-29 Dec 2026: no referrer 87, the custom domain 2, google 1, facebook 2 of 93 visits; 49 visits the 7 days before. Charter copy: \"It opens 5 October. It closes 31 January.\" Use the find-outreach-contacts skill, or the marketing skill to pick the channel. Membership is free; never suggest payments or paid features (project memory). The December town hall was for the whole African diaspora."
+    },
+    {
+      "id": "deep-security-scan",
+      "lane": "launch",
+      "title": "Run a deep security scan",
+      "status": "open",
+      "problem": "Members' details have never been checked for who can see them",
+      "cause": "The app signs members in and keeps their details, and no deep security scan has run yet.",
+      "kind": "change",
+      "source": "security-scan",
+      "cta": "Run a security scan",
+      "change": "Run a deep security scan, so members' details stay visible only to the people meant to see them.",
+      "message": "Run a deep security scan of the app: it signs members in and keeps their details, and no deep scan has ever run. Step deep-security-scan in .lovable/north-star/next-steps.json.",
+      "context": "Project facts on 29 Dec 2026: last deep security scan never. The join flow writes member details, consents and profiles, and members sign in."
+    },
+    {
+      "id": "check-app-for-bugs",
+      "lane": "launch",
+      "title": "Check the app for bugs",
+      "status": "open",
+      "problem": "The app hasn't had a bug check yet",
+      "cause": "A check looks through the app and lists what is broken, so you can pick what to fix.",
+      "kind": "change",
+      "source": "qa-review",
+      "cta": "Check for bugs",
+      "change": "Run a bug check across the app, so you can pick what to fix before more people join.",
+      "message": "Check the app for bugs and list what you find, so I can pick what to fix. Step check-app-for-bugs in .lovable/north-star/next-steps.json.",
+      "context": "QA review status on 29 Dec 2026: never ran, due, 824 files. Use the check-for-bugs skill."
+    },
+    {
+      "id": "see-where-joining-form-stops",
+      "lane": "measurement",
+      "title": "See which joining screen people stop on",
+      "status": "open",
+      "why": "18 of 32 visits that open the joining form never reach its last screen, and which screen they stop on can't be read today.",
+      "problem": "You can't tell where people give up inside the joining form",
+      "cause": "The form has several screens at one page address, so visits show only that people left, not where.",
+      "kind": "instrumentation",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Visits reaching each joining form screen",
+        "window_days": 14
+      },
+      "cta": "See where people stop",
+      "change": "Count each joining screen that visitors reach, so the screen people give up on shows.",
+      "message": "Count each screen of the joining form that visitors reach, so I can see where people give up: 18 of 32 visits that opened the form last week never reached its last screen. Step see-where-joining-form-stops in .lovable/north-star/next-steps.json.",
+      "journey_step": "Started the joining form",
+      "context": "22-29 Dec 2026: 32 visits opened /join/register, 14 reached the last screen (the address check runs only there), 8 opened /verify. Screens: who you are, email code, where you live, then steps 2, 3, 4 and the member number; the step sits in the URL search, which visit data doesn't keep. Use the user-app-events-instrumentation skill; send no personal answers."
+    }
+  ]
+}
